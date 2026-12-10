@@ -1,0 +1,580 @@
+
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>CircuitLab — Electrical Simulator</title>
+<style>
+:root{
+  --bg:#17191c;
+  --panel:#202327;
+  --panel2:#282c31;
+  --border:#363b42;
+  --text:#eceee9;
+  --muted:#9ba3aa;
+  --green:#81b64c;
+  --green2:#a3d160;
+  --orange:#e5a34b;
+  --red:#e16c63;
+  --blue:#6da9df;
+}
+*{box-sizing:border-box}
+body{
+  margin:0;
+  background:var(--bg);
+  color:var(--text);
+  font-family:Inter,Arial,sans-serif;
+}
+header{
+  height:65px;
+  background:#202327;
+  border-bottom:1px solid var(--border);
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  padding:0 5%;
+}
+.logo{font-size:23px;font-weight:800;letter-spacing:-1px}
+.logo span{color:var(--green)}
+nav{display:flex;gap:22px;align-items:center}
+nav a{color:var(--muted);text-decoration:none;font-size:14px}
+nav a:hover{color:white}
+button,select{
+  background:var(--panel2);
+  border:1px solid var(--border);
+  color:var(--text);
+  border-radius:6px;
+  padding:10px 14px;
+  cursor:pointer;
+}
+button:hover{border-color:var(--green)}
+.primary{background:var(--green);color:#172014;border:0;font-weight:700}
+.primary:hover{background:var(--green2)}
+.container{max-width:1250px;margin:auto;padding:28px 20px}
+.heading{margin-bottom:24px}
+.heading h1{font-size:29px;margin:0 0 8px}
+.heading p{color:var(--muted);margin:0}
+.layout{
+  display:grid;
+  grid-template-columns:1.3fr .8fr;
+  gap:18px;
+}
+.panel{
+  background:var(--panel);
+  border:1px solid var(--border);
+  border-radius:9px;
+  padding:20px;
+  margin-bottom:18px;
+}
+.panel h2{font-size:17px;margin:0 0 18px}
+.circuit{
+  background:#191c20;
+  border:1px solid var(--border);
+  border-radius:8px;
+  min-height:270px;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  overflow:hidden;
+}
+svg{max-width:100%;height:auto}
+.wire{stroke:#a7b0b5;stroke-width:3;fill:none}
+.component{stroke:var(--green);stroke-width:3;fill:#202327}
+.voltage{stroke:var(--orange);stroke-width:3;fill:none}
+.component-text{fill:var(--text);font-size:14px}
+.control{margin:20px 0}
+.control-top{display:flex;justify-content:space-between;gap:10px;margin-bottom:10px}
+.control label{font-size:14px;color:var(--muted)}
+.value{color:var(--green2);font-weight:700}
+input[type=range]{width:100%;accent-color:var(--green);cursor:pointer}
+input[type=number]{
+  width:85px;background:#191c20;border:1px solid var(--border);
+  padding:7px;color:white;border-radius:5px;
+}
+.modes{display:flex;gap:8px;margin-bottom:20px}
+.modes button{flex:1}
+.modes button.active{background:var(--green);color:#172014;border-color:var(--green);font-weight:700}
+.results{
+  display:grid;
+  grid-template-columns:1fr 1fr;
+  gap:10px;
+}
+.metric{
+  background:#191c20;
+  border:1px solid var(--border);
+  border-radius:7px;
+  padding:14px;
+}
+.metric small{color:var(--muted);display:block;margin-bottom:9px}
+.metric strong{font-size:23px;color:var(--green2)}
+.metric em{font-size:12px;color:var(--muted);font-style:normal}
+.actions{display:flex;gap:8px;flex-wrap:wrap;margin-top:18px}
+canvas{
+  width:100%;height:250px;background:#191c20;
+  border-radius:7px;border:1px solid var(--border);
+}
+table{width:100%;border-collapse:collapse;font-size:13px}
+td,th{padding:10px;text-align:left;border-bottom:1px solid var(--border)}
+th{color:var(--muted);font-weight:500}
+.empty{color:var(--muted);text-align:center;padding:20px}
+footer{text-align:center;color:var(--muted);padding:30px;font-size:13px}
+@media(max-width:800px){
+  .layout{grid-template-columns:1fr}
+  nav{gap:10px}
+  nav a{display:none}
+  header{padding:0 15px}
+  .container{padding:20px 12px}
+}
+</style>
+</head>
+<body>
+
+<header>
+  <div class="logo">Circuit<span>Lab</span></div>
+  <nav>
+    <a href="#simulator" data-i="sim">Симулятор</a>
+    <a href="#charts" data-i="charts">Графики</a>
+    <a href="#history" data-i="history">История</a>
+    <select id="language">
+      <option value="ru">Русский</option>
+      <option value="en">English</option>
+    </select>
+  </nav>
+</header>
+
+<main class="container">
+  <div class="heading">
+    <h1 data-i="title">Интерактивная электрическая лаборатория</h1>
+    <p data-i="subtitle">Изучай электрические цепи. Изменяй параметры и наблюдай результаты в реальном времени.</p>
+  </div>
+
+  <div class="layout" id="simulator">
+    <section>
+      <div class="panel">
+        <h2 data-i="diagram">Электрическая схема</h2>
+        <div class="modes">
+          <button id="series" class="active" data-i="series">Последовательно</button>
+          <button id="parallel" data-i="parallel">Параллельно</button>
+        </div>
+        <div class="circuit">
+          <svg id="diagramSvg" viewBox="0 0 600 280" width="600">
+            <path class="wire" d="M100 80 H180 M260 80 H500 V210 H100 V160"/>
+            <path class="voltage" d="M100 80 V112 M100 160 V210"/>
+            <circle cx="100" cy="136" r="24" class="voltage"/>
+            <path class="voltage" d="M91 136 H109 M100 127 V145"/>
+            <path class="wire" d="M180 80 H195 M245 80 H500"/>
+            <rect x="195" y="65" width="50" height="30" class="component"/>
+            <text x="220" y="53" text-anchor="middle" class="component-text">R1</text>
+            <text x="220" y="85" text-anchor="middle" class="component-text" id="svgR1">100 Ω</text>
+            <text x="65" y="141" class="component-text">U</text>
+            <text x="300" y="245" text-anchor="middle" class="component-text" id="svgMode">SERIES</text>
+            <text x="350" y="105" class="component-text" id="svgCurrent">I = 0 A</text>
+          </svg>
+        </div>
+        <div class="actions">
+          <button class="primary" id="save" data-i="save">Сохранить эксперимент</button>
+          <button id="reset" data-i="reset">Сбросить</button>
+        </div>
+      </div>
+
+      <div class="panel">
+        <h2 data-i="parameters">Параметры цепи</h2>
+
+        <div class="control">
+          <div class="control-top">
+            <label data-i="voltage">Напряжение источника U</label>
+            <span class="value" id="uValue">12 V</span>
+          </div>
+          <input type="range" id="voltageInput" min="1" max="240" value="12">
+        </div>
+
+        <div class="control">
+          <div class="control-top">
+            <label>R1</label>
+            <span class="value" id="r1Value">100 Ω</span>
+          </div>
+          <input type="range" id="r1Input" min="1" max="1000" value="100">
+        </div>
+
+        <div class="control">
+          <div class="control-top">
+            <label>R2</label>
+            <span class="value" id="r2Value">200 Ω</span>
+          </div>
+          <input type="range" id="r2Input" min="1" max="1000" value="200">
+        </div>
+      </div>
+    </section>
+
+    <section>
+      <div class="panel">
+        <h2 data-i="results">Результаты расчёта</h2>
+        <div class="results">
+          <div class="metric"><small data-i="totalR">Общее сопротивление</small><strong id="totalR">300</strong><em> Ω</em></div>
+          <div class="metric"><small data-i="current">Общий ток</small><strong id="current">0.04</strong><em> A</em></div>
+          <div class="metric"><small data-i="power">Общая мощность</small><strong id="power">0.48</strong><em> W</em></div>
+          <div class="metric"><small data-i="voltageR1">Напряжение на R1</small><strong id="voltageR1">4</strong><em> V</em></div>
+          <div class="metric"><small data-i="voltageR2">Напряжение на R2</small><strong id="voltageR2">8</strong><em> V</em></div>
+          <div class="metric"><small data-i="currentR1">Ток через R1</small><strong id="currentR1">0.04</strong><em> A</em></div>
+          <div class="metric"><small data-i="currentR2">Ток через R2</small><strong id="currentR2">0.04</strong><em> A</em></div>
+          <div class="metric"><small data-i="conductance">Проводимость</small><strong id="conductance">0.0033</strong><em> S</em></div>
+        </div>
+      </div>
+
+      <div class="panel">
+        <h2 data-i="formula">Формулы</h2>
+        <p>Закон Ома: <strong>I = U / R</strong></p>
+        <p>Мощность: <strong>P = U × I</strong></p>
+        <p>Последовательно: <strong>R = R1 + R2</strong></p>
+        <p>Параллельно: <strong>R = (R1 × R2) / (R1 + R2)</strong></p>
+      </div>
+    </section>
+  </div>
+
+  <div class="panel" id="charts">
+    <h2 data-i="chartsTitle">Графики электрических характеристик</h2>
+    <p data-i="chart1">Зависимость тока от напряжения при постоянном сопротивлении</p>
+    <canvas id="chartU" width="1000" height="300"></canvas>
+    <p data-i="chart2">Зависимость тока от сопротивления при постоянном напряжении</p>
+    <canvas id="chartR" width="1000" height="300"></canvas>
+  </div>
+
+  <div class="panel" id="history">
+    <h2 data-i="historyTitle">История экспериментов</h2>
+    <div style="overflow-x:auto">
+      <table>
+        <thead>
+          <tr>
+            <th data-i="date">Дата</th>
+            <th>U</th><th>R1</th><th>R2</th>
+            <th data-i="connection">Соединение</th>
+            <th>I</th><th>P</th>
+          </tr>
+        </thead>
+        <tbody id="historyBody">
+          <tr><td colspan="7" class="empty" data-i="empty">Пока нет сохранённых экспериментов</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <div class="actions">
+      <button id="export" data-i="export">Экспорт CSV</button>
+      <button id="clearHistory" data-i="clear">Очистить историю</button>
+    </div>
+  </div>
+</main>
+
+<footer>
+  CircuitLab © 2026 — Free Electrical Circuit Simulator
+  <br><br>
+  <span data-i="footer">Образовательный симулятор электрических цепей</span>
+</footer>
+
+<script>
+const $ = id => document.getElementById(id);
+
+let mode = "series";
+let history = JSON.parse(localStorage.getItem("circuitHistory") || "[]");
+let lang = "ru";
+
+const translations = {
+ ru:{
+  sim:"Симулятор",charts:"Графики",history:"История",
+  title:"Интерактивная электрическая лаборатория",
+  subtitle:"Изучай электрические цепи. Изменяй параметры и наблюдай результаты в реальном времени.",
+  diagram:"Электрическая схема",series:"Последовательно",
+  parallel:"Параллельно",save:"Сохранить эксперимент",
+  reset:"Сбросить",parameters:"Параметры цепи",
+  voltage:"Напряжение источника U",results:"Результаты расчёта",
+  totalR:"Общее сопротивление",current:"Общий ток",
+  power:"Общая мощность",voltageR1:"Напряжение на R1",
+  voltageR2:"Напряжение на R2",currentR1:"Ток через R1",
+  currentR2:"Ток через R2",conductance:"Проводимость",
+  formula:"Формулы",chartsTitle:"Графики электрических характеристик",
+  chart1:"Зависимость тока от напряжения при постоянном сопротивлении",
+  chart2:"Зависимость тока от сопротивления при постоянном напряжении",
+  historyTitle:"История экспериментов",date:"Дата",
+  connection:"Соединение",empty:"Пока нет сохранённых экспериментов",
+  export:"Экспорт CSV",clear:"Очистить историю",
+  footer:"Образовательный симулятор электрических цепей",
+  saved:"Эксперимент сохранён!",cleared:"История очищена!",
+  resetDone:"Параметры сброшены!"
+ },
+ en:{
+  sim:"Simulator",charts:"Charts",history:"History",
+  title:"Interactive Electrical Laboratory",
+  subtitle:"Explore electrical circuits. Change parameters and observe results in real time.",
+  diagram:"Electrical circuit",series:"Series",
+  parallel:"Parallel",save:"Save experiment",reset:"Reset",
+  parameters:"Circuit parameters",voltage:"Source voltage U",
+  results:"Calculation results",totalR:"Total resistance",
+  current:"Total current",power:"Total power",
+  voltageR1:"Voltage across R1",voltageR2:"Voltage across R2",
+  currentR1:"Current through R1",currentR2:"Current through R2",
+  conductance:"Conductance",formula:"Formulas",
+  chartsTitle:"Electrical characteristics graphs",
+  chart1:"Current versus voltage at constant resistance",
+  chart2:"Current versus resistance at constant voltage",
+  historyTitle:"Experiment history",date:"Date",
+  connection:"Connection",empty:"No saved experiments yet",
+  export:"Export CSV",clear:"Clear history",
+  footer:"Educational electrical circuit simulator",
+  saved:"Experiment saved!",cleared:"History cleared!",
+  resetDone:"Parameters reset!"
+ }
+};
+
+function t(key){return translations[lang][key] || key;}
+
+function getValues(){
+ const U = +$("voltageInput").value;
+ const R1 = +$("r1Input").value;
+ const R2 = +$("r2Input").value;
+ let R = mode === "series"
+   ? R1 + R2
+   : (R1 * R2) / (R1 + R2);
+
+ const I = U / R;
+ const P = U * I;
+ let U1,U2,I1,I2;
+
+ if(mode === "series"){
+   U1 = I * R1;
+   U2 = I * R2;
+   I1 = I2 = I;
+ }else{
+   U1 = U2 = U;
+   I1 = U/R1;
+   I2 = U/R2;
+ }
+
+ return {U,R1,R2,R,I,P,U1,U2,I1,I2,G:1/R};
+}
+
+function fmt(n){
+ return Number(n).toLocaleString("en-US",{
+  maximumFractionDigits:5
+ });
+}
+
+function calculate(){
+ const v = getValues();
+
+ $("uValue").textContent = v.U+" V";
+ $("r1Value").textContent = v.R1+" Ω";
+ $("r2Value").textContent = v.R2+" Ω";
+
+ $("totalR").textContent = fmt(v.R);
+ $("current").textContent = fmt(v.I);
+ $("power").textContent = fmt(v.P);
+ $("voltageR1").textContent = fmt(v.U1);
+ $("voltageR2").textContent = fmt(v.U2);
+ $("currentR1").textContent = fmt(v.I1);
+ $("currentR2").textContent = fmt(v.I2);
+ $("conductance").textContent = fmt(v.G);
+
+ $("svgR1").textContent = v.R1+" Ω";
+ $("svgCurrent").textContent = "I = "+fmt(v.I)+" A";
+ $("svgMode").textContent = mode.toUpperCase();
+
+ drawCharts(v);
+ drawCircuit(v);
+}
+
+function drawCircuit(v){
+ const svg = $("diagramSvg");
+ if(mode==="series"){
+  svg.innerHTML=`
+   <path class="wire" d="M100 80 H180 M260 80 H330 M410 80 H500 V210 H100 V160"/>
+   <circle cx="100" cy="136" r="24" class="voltage"/>
+   <path class="voltage" d="M91 136 H109 M100 127 V145"/>
+   <rect x="180" y="65" width="80" height="30" class="component"/>
+   <rect x="330" y="65" width="80" height="30" class="component"/>
+   <text x="220" y="53" text-anchor="middle" class="component-text">R1</text>
+   <text x="370" y="53" text-anchor="middle" class="component-text">R2</text>
+   <text x="220" y="85" text-anchor="middle" class="component-text">${v.R1} Ω</text>
+   <text x="370" y="85" text-anchor="middle" class="component-text">${v.R2} Ω</text>
+   <text x="65" y="141" class="component-text">${v.U} V</text>
+   <text x="300" y="245" text-anchor="middle" class="component-text">SERIES</text>
+   <text x="350" y="125" class="component-text">I = ${fmt(v.I)} A</text>`;
+ }else{
+  svg.innerHTML=`
+   <path class="wire" d="M100 80 H500 V210 H100 V160"/>
+   <circle cx="100" cy="136" r="24" class="voltage"/>
+   <path class="voltage" d="M91 136 H109 M100 127 V145"/>
+   <path class="wire" d="M220 80 V115 M220 165 V210 M390 80 V115 M390 165 V210"/>
+   <rect x="180" y="115" width="80" height="50" class="component"/>
+   <rect x="350" y="115" width="80" height="50" class="component"/>
+   <text x="220" y="105" text-anchor="middle" class="component-text">R1</text>
+   <text x="390" y="105" text-anchor="middle" class="component-text">R2</text>
+   <text x="220" y="145" text-anchor="middle" class="component-text">${v.R1} Ω</text>
+   <text x="390" y="145" text-anchor="middle" class="component-text">${v.R2} Ω</text>
+   <text x="65" y="141" class="component-text">${v.U} V</text>
+   <text x="300" y="245" text-anchor="middle" class="component-text">PARALLEL</text>
+   <text x="280" y="185" class="component-text">I = ${fmt(v.I)} A</text>`;
+ }
+}
+
+function drawLineChart(canvasId, points, xLabel, yLabel){
+ const c=$(canvasId),ctx=c.getContext("2d");
+ const w=c.width,h=c.height;
+ ctx.clearRect(0,0,w,h);
+ const left=65,right=25,top=25,bottom=45;
+ const cw=w-left-right,ch=h-top-bottom;
+
+ ctx.strokeStyle="#363b42";
+ ctx.lineWidth=1;
+ for(let i=0;i<=5;i++){
+  let y=top+ch*i/5;
+  ctx.beginPath();ctx.moveTo(left,y);ctx.lineTo(w-right,y);ctx.stroke();
+ }
+ for(let i=0;i<=5;i++){
+  let x=left+cw*i/5;
+  ctx.beginPath();ctx.moveTo(x,top);ctx.lineTo(x,h-bottom);ctx.stroke();
+ }
+
+ const maxX=Math.max(...points.map(p=>p.x),1);
+ const maxY=Math.max(...points.map(p=>p.y),0.001)*1.1;
+
+ ctx.strokeStyle="#81b64c";ctx.lineWidth=3;
+ ctx.beginPath();
+ points.forEach((p,i)=>{
+  const x=left+(p.x/maxX)*cw;
+  const y=top+ch-(p.y/maxY)*ch;
+  if(i===0)ctx.moveTo(x,y);else ctx.lineTo(x,y);
+ });
+ ctx.stroke();
+
+ ctx.fillStyle="#9ba3aa";
+ ctx.font="14px Arial";
+ ctx.textAlign="center";
+ ctx.fillText(xLabel,w/2,h-10);
+ ctx.save();
+ ctx.translate(18,h/2);
+ ctx.rotate(-Math.PI/2);
+ ctx.fillText(yLabel,0,0);
+ ctx.restore();
+}
+
+function drawCharts(v){
+ const pointsU=[];
+ for(let i=0;i<=100;i++){
+  let U=i*2.4;
+  pointsU.push({x:U,y:U/v.R});
+ }
+ drawLineChart("chartU",pointsU,"Voltage (V)","Current (A)");
+
+ const pointsR=[];
+ for(let i=1;i<=100;i++){
+  let R=i*10;
+  pointsR.push({x:R,y:v.U/R});
+ }
+ drawLineChart("chartR",pointsR,"Resistance (Ω)","Current (A)");
+}
+
+function saveExperiment(){
+ const v=getValues();
+ history.unshift({
+  date:new Date().toLocaleString(),
+  ...v,mode
+ });
+ history=history.slice(0,100);
+ localStorage.setItem("circuitHistory",JSON.stringify(history));
+ renderHistory();
+ alert(t("saved"));
+}
+
+function renderHistory(){
+ const body=$("historyBody");
+ if(!history.length){
+  body.innerHTML=`<tr><td colspan="7" class="empty">${t("empty")}</td></tr>`;
+  return;
+ }
+ body.innerHTML=history.map(x=>`
+  <tr>
+   <td>${x.date}</td>
+   <td>${fmt(x.U)} V</td>
+   <td>${x.R1} Ω</td>
+   <td>${x.R2} Ω</td>
+   <td>${x.mode}</td>
+   <td>${fmt(x.I)} A</td>
+   <td>${fmt(x.P)} W</td>
+  </tr>
+ `).join("");
+}
+
+function exportCSV(){
+ if(!history.length){
+  alert(t("empty"));return;
+ }
+ const rows=[
+  ["Date","Voltage","R1","R2","Connection","Total resistance","Current","Power"],
+  ...history.map(x=>[
+   x.date,x.U,x.R1,x.R2,x.mode,x.R,x.I,x.P
+  ])
+ ];
+ const csv="\uFEFF"+rows.map(r=>r.join(";")).join("\n");
+ const blob=new Blob([csv],{type:"text/csv;charset=utf-8;"});
+ const url=URL.createObjectURL(blob);
+ const a=document.createElement("a");
+ a.href=url;a.download="circuitlab-history.csv";a.click();
+ URL.revokeObjectURL(url);
+}
+
+function reset(){
+ $("voltageInput").value=12;
+ $("r1Input").value=100;
+ $("r2Input").value=200;
+ mode="series";
+ $("series").classList.add("active");
+ $("parallel").classList.remove("active");
+ calculate();
+}
+
+function changeLanguage(){
+ lang=$("language").value;
+ document.documentElement.lang=lang;
+ document.querySelectorAll("[data-i]").forEach(el=>{
+  el.textContent=t(el.dataset.i);
+ });
+ renderHistory();
+}
+
+["voltageInput","r1Input","r2Input"].forEach(id=>{
+ $(id).addEventListener("input",calculate);
+});
+
+$("series").onclick=()=>{
+ mode="series";
+ $("series").classList.add("active");
+ $("parallel").classList.remove("active");
+ calculate();
+};
+
+$("parallel").onclick=()=>{
+ mode="parallel";
+ $("parallel").classList.add("active");
+ $("series").classList.remove("active");
+ calculate();
+};
+
+$("save").onclick=saveExperiment;
+$("reset").onclick=()=>{
+ reset();alert(t("resetDone"));
+};
+$("export").onclick=exportCSV;
+$("clearHistory").onclick=()=>{
+ if(confirm("Очистить всю историю?")){
+  history=[];
+  localStorage.removeItem("circuitHistory");
+  renderHistory();
+  alert(t("cleared"));
+ }
+};
+$("language").onchange=changeLanguage;
+
+calculate();
+renderHistory();
+</script>
+</body>
+</html>
