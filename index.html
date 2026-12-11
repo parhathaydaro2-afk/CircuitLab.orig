@@ -1,227 +1,3 @@
-
-<!DOCTYPE html>
-<html lang="ru">
-<head>
-<!-- Yandex.Metrika counter -->
-<script type="text/javascript">
-    (function(m,e,t,r,i,k,a){
-        m[i]=m[i]||function(){(m[i].a=m[i].a||[]).push(arguments)};
-        m[i].l=1*new Date();
-        for (var j = 0; j < document.scripts.length; j++) {if (document.scripts[j].src === r) { return; }}
-        k=e.createElement(t),a=e.getElementsByTagName(t)[0],k.async=1,k.src=r,a.parentNode.insertBefore(k,a)
-    })(window, document,'script','https://mc.yandex.ru/metrika/tag.js?id=115021368', 'ym');
-
-    ym(115021368, 'init', {ssr:true, webvisor:true, clickmap:true, ecommerce:"dataLayer", referrer: document.referrer, url: location.href, accurateTrackBounce:true, trackLinks:true});
-</script>
-<noscript><div><img src="https://mc.yandex.ru/watch/115021368" style="position:absolute; left:-9999px;" alt="" /></div></noscript>
-<!-- /Yandex.Metrika counter -->
- <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>CircuitLab — Electrical Engineering Laboratory</title>
-<style>
-:root{
- --bg:#17191c;--panel:#202327;--panel2:#282d32;
- --border:#373d44;--text:#edf0eb;--muted:#9ba5ad;
- --green:#83b94e;--green2:#a5d568;--orange:#e5a34b;
- --blue:#65a8df;--red:#df7068;
-}
-*{box-sizing:border-box}
-body{margin:0;background:var(--bg);color:var(--text);font-family:Arial,sans-serif}
-header{height:65px;background:var(--panel);border-bottom:1px solid var(--border);display:flex;align-items:center;justify-content:space-between;padding:0 4%;position:sticky;top:0;z-index:10}
-.logo{font-size:24px;font-weight:800;letter-spacing:-1px}
-.logo span{color:var(--green)}
-.header-right{display:flex;gap:10px;align-items:center}
-select,button,input{font:inherit}
-select,button{background:var(--panel2);color:var(--text);border:1px solid var(--border);border-radius:6px;padding:10px 13px;cursor:pointer}
-button:hover,select:hover{border-color:var(--green)}
-button.active,.primary{background:var(--green);color:#172014;border-color:var(--green);font-weight:bold}
-.container{max-width:1450px;margin:auto;padding:25px 20px}
-.hero{margin-bottom:25px}
-.hero h1{font-size:29px;margin:0 0 8px}
-.hero p{color:var(--muted);margin:0;line-height:1.6}
-.stats{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin-bottom:22px}
-.stat{background:var(--panel);border:1px solid var(--border);border-radius:8px;padding:16px}
-.stat small{display:block;color:var(--muted);margin-bottom:9px}
-.stat strong{font-size:22px;color:var(--green2)}
-.workspace{display:grid;grid-template-columns:225px 1fr;gap:18px}
-.sidebar{background:var(--panel);border:1px solid var(--border);border-radius:9px;padding:12px;height:max-content;position:sticky;top:80px}
-.sidebar-title{font-size:11px;color:var(--muted);padding:12px 10px 8px;text-transform:uppercase;letter-spacing:1px}
-.navbtn{display:block;width:100%;text-align:left;margin:3px 0;background:transparent;border-color:transparent;color:var(--muted);padding:12px}
-.navbtn.active{background:#303b2c;color:var(--green2);border-color:#45583b}
-.navbtn:hover{color:white}
-.content{min-width:0}
-.page{display:none}
-.page.active{display:block}
-.panel{background:var(--panel);border:1px solid var(--border);border-radius:9px;padding:20px;margin-bottom:17px}
-.panel h2{font-size:18px;margin:0 0 18px}
-.panel h3{font-size:15px;margin:18px 0 12px}
-.grid2{display:grid;grid-template-columns:1fr 1fr;gap:15px}
-.grid3{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}
-.field{margin:15px 0}
-.field label{display:block;color:var(--muted);font-size:13px;margin-bottom:8px}
-.field input[type=number],.field select{width:100%;background:#191c20;border:1px solid var(--border);border-radius:6px;color:white;padding:11px}
-.field input[type=range]{width:100%;accent-color:var(--green)}
-.range-head{display:flex;justify-content:space-between;gap:10px;margin-bottom:8px}
-.range-head strong{color:var(--green2)}
-.result-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:10px}
-.result{background:#191c20;border:1px solid var(--border);border-radius:7px;padding:14px;min-width:0}
-.result small{display:block;color:var(--muted);font-size:12px;margin-bottom:9px}
-.result strong{font-size:22px;color:var(--green2);overflow-wrap:anywhere}
-.result em{font-size:12px;color:var(--muted);font-style:normal}
-.actions{display:flex;gap:9px;flex-wrap:wrap;margin-top:17px}
-.note{background:#282d32;border-left:3px solid var(--orange);padding:12px;color:var(--muted);font-size:13px;line-height:1.6;border-radius:4px;margin-top:14px}
-.good{color:var(--green2)}.warning{color:var(--orange)}
-.diagram{background:#191c20;border:1px solid var(--border);border-radius:8px;padding:10px;overflow:hidden}
-svg{display:block;width:100%;max-height:280px}
-.wire{stroke:#aab2b7;stroke-width:3;fill:none}
-.comp{stroke:var(--green);stroke-width:3;fill:#202327}
-.txt{fill:#edf0eb;font-size:14px}
-.tabs{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:17px}
-.tabs button{flex:1;min-width:100px}
-canvas{width:100%;height:260px;background:#191c20;border:1px solid var(--border);border-radius:7px}
-table{width:100%;border-collapse:collapse;font-size:13px}
-th,td{padding:11px;border-bottom:1px solid var(--border);text-align:left}
-th{color:var(--muted);font-weight:500}
-.table-wrap{overflow-x:auto}
-.formula{background:#191c20;border:1px solid var(--border);padding:13px;border-radius:6px;margin:8px 0;line-height:1.7}
-.formula strong{color:var(--green2)}
-.empty{text-align:center;color:var(--muted);padding:20px}
-footer{text-align:center;color:var(--muted);padding:30px;font-size:12px}
-@media(max-width:900px){
- .workspace{grid-template-columns:1fr}
- .sidebar{position:static;display:grid;grid-template-columns:repeat(2,1fr)}
- .sidebar-title{grid-column:1/-1}
- .stats{grid-template-columns:repeat(2,1fr)}
-}
-@media(max-width:600px){
- .container{padding:15px 10px}
- .grid2,.grid3{grid-template-columns:1fr}
- .hero h1{font-size:23px}
- .panel{padding:15px}
- .sidebar{grid-template-columns:1fr 1fr}
- .result strong{font-size:19px}
-}
-</style>
-</head>
-<body>
-
-<header>
- <div class="logo">Circuit<span>Lab</span></div>
- <div class="header-right">
-  <select id="language">
-   <option value="ru">🇷🇺 Русский</option>
-   <option value="en">🇬🇧 English</option>
-  </select>
- </div>
-</header>
-
-<div class="container">
- <section class="hero">
-  <h1 data-t="hero">Электротехническая лаборатория</h1>
-  <p data-t="subtitle">Интерактивные расчёты, моделирование электрических цепей и инженерные инструменты.</p>
- </section>
-
- <div class="stats">
-  <div class="stat"><small data-t="stat1">Инструменты</small><strong>8+</strong></div>
-  <div class="stat"><small data-t="stat2">Режим доступа</small><strong>FREE</strong></div>
-  <div class="stat"><small data-t="stat3">Сохранённые расчёты</small><strong id="savedCount">0</strong></div>
-  <div class="stat"><small data-t="stat4">Версия</small><strong>2.0</strong></div>
- </div>
-
- <div class="workspace">
-  <aside class="sidebar">
-   <div class="sidebar-title" data-t="menu">ЛАБОРАТОРИЯ</div>
-   <button class="navbtn active" data-page="sim" data-t="nav1">⚡ Симулятор цепей</button>
-   <button class="navbtn" data-page="ohm" data-t="nav2">Закон Ома</button>
-   <button class="navbtn" data-page="divider" data-t="nav3">Делитель напряжения</button>
-   <button class="navbtn" data-page="led" data-t="nav4">Расчёт светодиода</button>
-   <button class="navbtn" data-page="ac" data-t="nav5">AC мощность</button>
-   <button class="navbtn" data-page="cable" data-t="nav6">Расчёт кабеля</button>
-   <button class="navbtn" data-page="charts" data-t="nav7">Графики</button>
-   <button class="navbtn" data-page="history" data-t="nav8">История</button>
-   <button class="navbtn" data-page="formulas" data-t="nav9">Справочник формул</button>
-  </aside>
-
-  <main class="content">
-
-   <!-- CIRCUIT SIMULATOR -->
-   <section class="page active" id="page-sim">
-    <div class="panel">
-     <h2 data-t="simTitle">Симулятор электрических цепей</h2>
-     <div class="tabs">
-      <button class="active" data-mode="series" data-t="series">Последовательно</button>
-      <button data-mode="parallel" data-t="parallel">Параллельно</button>
-      <button data-mode="mixed" data-t="mixed">Смешанное</button>
-     </div>
-     <div class="diagram">
-      <svg id="circuitSvg" viewBox="0 0 600 240">
-       <path class="wire" d="M80 55 H180 M260 55 H340 M420 55 H520 V190 H80 V145"/>
-       <circle cx="80" cy="100" r="24" class="comp"/>
-       <path class="wire" d="M80 55 V76 M80 124 V190"/>
-       <path class="wire" d="M70 100 H90 M80 90 V110"/>
-       <rect x="180" y="40" width="80" height="30" class="comp"/>
-       <rect x="340" y="40" width="80" height="30" class="comp"/>
-       <text x="220" y="30" text-anchor="middle" class="txt">R1</text>
-       <text x="380" y="30" text-anchor="middle" class="txt">R2</text>
-       <text x="220" y="60" text-anchor="middle" class="txt" id="dR1">100 Ω</text>
-       <text x="380" y="60" text-anchor="middle" class="txt" id="dR2">200 Ω</text>
-       <text x="35" y="105" class="txt">U</text>
-       <text x="300" y="220" text-anchor="middle" class="txt" id="dMode">SERIES</text>
-      </svg>
-     </div>
-     <div class="grid3">
-      <div class="field">
-       <div class="range-head"><label>U (V)</label><strong id="uShow">12</strong></div>
-       <input type="range" id="simU" min="1" max="400" value="12">
-      </div>
-      <div class="field">
-       <div class="range-head"><label>R1 (Ω)</label><strong id="r1Show">100</strong></div>
-       <input type="range" id="simR1" min="1" max="5000" value="100">
-      </div>
-      <div class="field">
-       <div class="range-head"><label>R2 (Ω)</label><strong id="r2Show">200</strong></div>
-       <input type="range" id="simR2" min="1" max="5000" value="200">
-      </div>
-     </div>
-     <div class="field">
-      <div class="range-head"><label>R3 (Ω)</label><strong id="r3Show">300</strong></div>
-      <input type="range" id="simR3" min="1" max="5000" value="300">
-     </div>
-     <div class="result-grid">
-      <div class="result"><small data-t="totalR">Общее сопротивление</small><strong id="simRT">600</strong><em> Ω</em></div>
-      <div class="result"><small data-t="totalI">Общий ток</small><strong id="simIT">0.02</strong><em> A</em></div>
-      <div class="result"><small data-t="totalP">Общая мощность</small><strong id="simPT">0.24</strong><em> W</em></div>
-      <div class="result"><small data-t="conductance">Проводимость</small><strong id="simG">0.0017</strong><em> S</em></div>
-     </div>
-     <h3 data-t="branches">Параметры элементов</h3>
-     <div class="table-wrap">
-      <table>
-       <thead><tr><th>Элемент</th><th>R (Ω)</th><th>U (V)</th><th>I (A)</th><th>P (W)</th></tr></thead>
-       <tbody id="branchRows"></tbody>
-      </table>
-     </div>
-     <div class="actions">
-      <button class="primary" id="saveSim" data-t="save">Сохранить расчёт</button>
-      <button id="resetSim" data-t="reset">Сбросить</button>
-     </div>
-    </div>
-   </section>
-
-   <!-- OHM LAW -->
-   <section class="page" id="page-ohm">
-    <div class="panel">
-     <h2 data-t="ohmTitle">Калькулятор закона Ома</h2>
-     <p style="color:var(--muted)" data-t="ohmDesc">Введи любые два известных параметра. Остальные значения будут рассчитаны автоматически.</p>
-     <div class="grid2">
-      <div class="field"><label>Напряжение U (V)</label><input type="number" id="ohmU" value="12" min="0"></div>
-      <div class="field"><label>Ток I (A)</label><input type="number" id="ohmI" value="2" min="0"></div>
-      <div class="field"><label>Сопротивление R (Ω)</label><input type="number" id="ohmR" placeholder="Авто"></div>
-      <div class="field"><label>Мощность P (W)</label><input type="number" id="ohmP" placeholder="Авто"></div>
-     </div>
-     <div class="actions"><button class="primary" id="ohmCalc" data-t="calculate">Рассчитать</button><button id="ohmClear" data-t="clear">Очистить</button></div>
-     <div class="result-grid" style="margin-top:18px">
-      <div class="result"><small>U</small><strong id="oU">12</strong><em> V</em></div>
-      <div class="result"><small>I</small><strong id="oI">2</strong><em> A</em></div>
       <div class="result"><small>R</small><strong id="oR">6</strong><em> Ω</em></div>
       <div class="result"><small>P</small><strong id="oP">24</strong><em> W</em></div>
      </div>
@@ -376,16 +152,135 @@ footer{text-align:center;color:var(--muted);padding:30px;font-size:12px}
     </div>
    </section>
 
+  <!-- NEW ENGINEERING CALCULATORS -->
+   <section class="page" id="page-engineering">
+    <div class="panel">
+     <h2>Инженерные расчёты</h2>
+     <p style="color:var(--muted)">Дополнительные предварительные расчёты для трансформаторов, генераторов и электродвигателей.</p>
+     <div class="tabs">
+      <button class="active" data-engmode="transformer">Трансформатор</button>
+      <button data-engmode="generator">Генератор</button>
+      <button data-engmode="motor">Электродвигатель</button>
+     </div>
+     <div class="grid2">
+      <div class="field"><label id="engPowerLabel">Мощность трансформатора (кВА)</label><input type="number" id="engPower" value="100" min="0.01"></div>
+      <div class="field"><label>Линейное напряжение (В)</label><input type="number" id="engVoltage" value="400" min="1"></div>
+      <div class="field"><label>cos φ</label><input type="number" id="engCos" value="0.9" min="0.01" max="1" step="0.01"></div>
+      <div class="field" id="engEfficiencyWrap" style="display:none"><label>КПД двигателя η</label><input type="number" id="engEfficiency" value="0.9" min="0.01" max="1" step="0.01"></div>
+     </div>
+     <button class="primary" id="engCalc">Рассчитать ток</button>
+     <div class="result-grid" style="margin-top:18px">
+      <div class="result"><small>Расчётный ток</small><strong id="engCurrent">—</strong><em> A</em></div>
+      <div class="result"><small>Полная мощность / оценка</small><strong id="engKva">—</strong><em> кВА</em></div>
+     </div>
+     <div class="note" id="engNote">Для трансформатора: I = S / (√3 × U). Рассчитывай отдельно для каждой стороны напряжения.</div>
+    </div>
+   </section>   <!-- ENGINEERING LIBRARY -->
+   <section class="page" id="page-library">
+    <div class="panel">
+     <h2>Инженерная библиотека</h2>
+     <input type="search" id="librarySearch" placeholder="Поиск формул и справочных материалов..." style="width:100%;padding:12px;background:#191c20;color:white;border:1px solid var(--border);border-radius:6px">
+     <h3>Основные электротехнические формулы</h3>
+     <div class="library-item formula">Трёхфазный ток: I = P / (√3 × U × cos φ × η)</div>
+     <div class="library-item formula">Номинальный ток трансформатора: I = S / (√3 × U)</div>
+     <div class="library-item formula">Мощность трёхфазной сети: P = √3 × U × I × cos φ</div>
+     <div class="library-item formula">Сопротивление проводника: R = ρ × L / S</div>
+     <div class="library-item formula">Энергия: W = P × t</div>
+     <div class="library-item formula">Закон Джоуля — Ленца: Q = I² × R × t</div>
+
+     <h3>Электротехнические обозначения</h3>
+     <div class="table-wrap">
+      <table>
+       <thead><tr><th>Обозначение</th><th>Значение</th><th>Единица</th></tr></thead>
+       <tbody>
+        <tr><td>U</td><td>Напряжение</td><td>В</td></tr>
+        <tr><td>I</td><td>Электрический ток</td><td>А</td></tr>
+        <tr><td>R</td><td>Сопротивление</td><td>Ом</td></tr>
+        <tr><td>P</td><td>Активная мощность</td><td>Вт</td></tr>
+        <tr><td>S</td><td>Полная мощность</td><td>ВА</td></tr>
+        <tr><td>Q</td><td>Реактивная мощность</td><td>вар</td></tr>
+        <tr><td>f</td><td>Частота</td><td>Гц</td></tr>
+        <tr><td>η</td><td>Коэффициент полезного действия</td><td>%</td></tr>
+        <tr><td>ρ</td><td>Удельное сопротивление</td><td>Ом·мм²/м</td></tr>
+       </tbody>
+      </table>
+     </div>
+     <div class="note">Справочные формулы предназначены для обучения и предварительных оценок. При проектировании необходимо проверять применимые стандарты и исходные условия.</div>
+    </div>
+   </section>
+
+   <!-- ACADEMY -->
+   <section class="page" id="page-academy">
+    <div class="panel">
+     <h2>Академия CircuitLab</h2>
+     <p style="color:var(--muted)">Проверь свои знания электротехники.</p>
+     <div class="result-grid">
+      <div class="result"><small>Вопрос</small><strong id="quizProgress">1 / 5</strong></div>
+      <div class="result"><small>Правильные ответы</small><strong id="quizScore">0</strong></div>
+     </div>
+     <h3 id="quizQuestion">Как вычисляется ток по закону Ома?</h3>
+     <div id="quizOptions" class="actions" style="display:grid;grid-template-columns:1fr;gap:9px"></div>
+     <div class="note" id="quizFeedback">Выбери правильный ответ.</div>
+     <div class="actions">
+      <button class="primary" id="quizNext" disabled>Следующий вопрос</button>
+      <button id="quizRestart">Начать заново</button>
+     </div>
+    </div>
+   </section>
+
+   <!-- PERSONAL WORKSPACE -->
+   <section class="page" id="page-workspace">
+    <div class="panel">
+     <h2>Моё рабочее пространство</h2>
+     <h3>Сохранить проект</h3>
+     <div class="field">
+      <label>Название проекта</label>
+      <input id="projectName" type="text" placeholder="Например: Расчёт трансформатора">
+     </div>
+     <div class="field">
+      <label>Описание и параметры</label>
+      <textarea id="projectText" rows="4" placeholder="Запиши исходные данные, формулы и результаты..." style="width:100%;padding:12px;background:#191c20;color:white;border:1px solid var(--border);border-radius:6px"></textarea>
+     </div>
+     <div class="actions">
+      <button class="primary" id="saveProject">Сохранить проект</button>
+      <button id="exportProjects">Экспорт проектов JSON</button>
+     </div>
+     <h3>Мои проекты</h3>
+     <div id="projectList" class="actions" style="display:grid;grid-template-columns:1fr"></div>
+     <div class="note">Пока проекты хранятся локально в браузере на этом устройстве. Для синхронизации между устройствами потребуется серверная база данных и авторизация.</div>
+    </div>
+   </section>
+
+   <!-- COMMUNITY -->
+   <section class="page" id="page-community">
+    <div class="panel">
+     <h2>Сообщество инженеров</h2>
+     <p style="color:var(--muted)">Создавай черновики вопросов и технических обсуждений.</p>
+     <div class="field">
+      <label>Тема обсуждения</label>
+      <input id="communityTopic" type="text" placeholder="Например: Выбор защиты электродвигателя" style="width:100%">
+     </div>
+     <div class="field">
+      <label>Описание вопроса</label>
+      <textarea id="communityBody" rows="4" placeholder="Опиши технический вопрос..." style="width:100%;padding:12px;background:#191c20;color:white;border:1px solid var(--border);border-radius:6px"></textarea>
+     </div>
+     <button class="primary" id="publishTopic">Сохранить черновик</button>
+     <h3>Мои обсуждения</h3>
+     <div id="communityList" class="actions" style="display:grid;grid-template-columns:1fr"></div>
+     <div class="note">Это локальные черновики, а не публичная социальная сеть. Для публикации сообщений другим пользователям потребуется сервер.</div>
+    </div>
+   </section>
+
   </main>
  </div>
 </div>
 
 <footer>CircuitLab © 2026 · Free Electrical Engineering Laboratory · Educational use</footer>
 
-<script>
-const $=id=>document.getElementById(id);
+<script>const $=id=>document.getElementById(id);
 const num=id=>Number($(id).value);
 const fmt=n=>Number.isFinite(n)?Number(n).toLocaleString("en-US",{maximumFractionDigits:4}):"—";
+
 let mode="series";
 let history=JSON.parse(localStorage.getItem("clHistory")||"[]");
 let lang="ru";
@@ -402,7 +297,8 @@ const translations={
   parallel:"Параллельно",mixed:"Смешанное",totalR:"Общее сопротивление",
   totalI:"Общий ток",totalP:"Общая мощность",conductance:"Проводимость",
   branches:"Параметры элементов",save:"Сохранить расчёт",reset:"Сбросить",
-  ohmTitle:"Калькулятор закона Ома",ohmDesc:"Введи любые два известных параметра. Остальные значения будут рассчитаны автоматически.",
+  ohmTitle:"Калькулятор закона Ома",
+  ohmDesc:"Введи любые два известных параметра. Остальные значения будут рассчитаны автоматически.",
   ohmNote:"Калькулятор использует закон Ома и формулы электрической мощности.",
   dividerTitle:"Делитель напряжения",ledTitle:"Калькулятор светодиода",
   acTitle:"Расчёт однофазной AC-сети",cableTitle:"Расчёт падения напряжения в кабеле",
@@ -421,7 +317,8 @@ const translations={
   parallel:"Parallel",mixed:"Mixed",totalR:"Total resistance",
   totalI:"Total current",totalP:"Total power",conductance:"Conductance",
   branches:"Component parameters",save:"Save calculation",reset:"Reset",
-  ohmTitle:"Ohm's law calculator",ohmDesc:"Enter any two known parameters. Other values will be calculated automatically.",
+  ohmTitle:"Ohm's law calculator",
+  ohmDesc:"Enter any two known parameters. Other values will be calculated automatically.",
   ohmNote:"This calculator uses Ohm's law and electrical power formulas.",
   dividerTitle:"Voltage divider",ledTitle:"LED resistor calculator",
   acTitle:"Single-phase AC power",cableTitle:"Cable voltage drop calculation",
@@ -432,6 +329,7 @@ const translations={
 };
 
 function tr(key){return translations[lang][key]||key}
+
 function setLanguage(){
  lang=$("language").value;
  document.documentElement.lang=lang;
@@ -450,6 +348,7 @@ document.querySelectorAll(".navbtn").forEach(btn=>{
   if(btn.dataset.page==="history")renderHistory();
  };
 });
+
 $("language").onchange=setLanguage;
 
 document.querySelectorAll("[data-mode]").forEach(btn=>{
@@ -463,6 +362,7 @@ document.querySelectorAll("[data-mode]").forEach(btn=>{
 function circuitValues(){
  let U=num("simU"),R1=num("simR1"),R2=num("simR2"),R3=num("simR3");
  let R,voltages=[],currents=[];
+
  if(mode==="series"){
   R=R1+R2+R3;
   let I=U/R;
@@ -473,7 +373,6 @@ function circuitValues(){
   voltages=[U,U,U];
   currents=[U/R1,U/R2,U/R3];
  }else{
-  // R1 in series with parallel branch R2 || R3
   let Rp=1/(1/R2+1/R3);
   R=R1+Rp;
   let I=U/R;
@@ -482,6 +381,7 @@ function circuitValues(){
   voltages=[U1,Ubranch,Ubranch];
   currents=[I,Ubranch/R2,Ubranch/R3];
  }
+
  let I=U/R,P=U*I;
  return {U,R1,R2,R3,R,I,P,G:1/R,voltages,currents};
 }
@@ -504,6 +404,7 @@ function calculateSim(){
   let I=v.currents[i],U=v.voltages[i];
   return `<tr><td>R${i+1}</td><td>${fmt(r)}</td><td>${fmt(U)}</td><td>${fmt(I)}</td><td>${fmt(U*I)}</td></tr>`;
  }).join("");
+
  drawAllCharts();
 }
 
@@ -524,8 +425,10 @@ $("saveSim").onclick=()=>{
 };
 
 $("resetSim").onclick=()=>{
- $("simU").value=12;$("simR1").value=100;
- $("simR2").value=200;$("simR3").value=300;
+ $("simU").value=12;
+ $("simR1").value=100;
+ $("simR2").value=200;
+ $("simR3").value=300;
  mode="series";
  document.querySelectorAll("[data-mode]").forEach(b=>b.classList.toggle("active",b.dataset.mode==="series"));
  calculateSim();
@@ -535,24 +438,40 @@ function ohmCalculate(){
  let values=[
   $("ohmU").value,$("ohmI").value,$("ohmR").value,$("ohmP").value
  ].map(x=>x===""?null:Number(x));
+
  let [U,I,R,P]=values;
  let known=values.filter(x=>x!==null&&Number.isFinite(x)&&x>0).length;
- if(known<2){alert("Введите минимум два положительных значения.");return;}
+
+ if(known<2){
+  alert("Введите минимум два положительных значения.");
+  return;
+ }
+
  if(U!==null&&I!==null){R=U/I;P=U*I;}
  else if(U!==null&&R!==null){I=U/R;P=U*I;}
  else if(U!==null&&P!==null){I=P/U;R=U/I;}
  else if(I!==null&&R!==null){U=I*R;P=U*I;}
  else if(I!==null&&P!==null){U=P/I;R=U/I;}
  else if(R!==null&&P!==null){I=Math.sqrt(P/R);U=I*R;}
- else{alert("Эти значения нельзя рассчитать.");return;}
- if([U,I,R,P].some(x=>!Number.isFinite(x)||x<0)){
-  alert("Проверьте введённые значения.");return;
+ else{
+  alert("Эти значения нельзя рассчитать.");
+  return;
  }
- $("oU").textContent=fmt(U);$("oI").textContent=fmt(I);
- $("oR").textContent=fmt(R);$("oP").textContent=fmt(P);
+
+ if([U,I,R,P].some(x=>!Number.isFinite(x)||x<0)){
+  alert("Проверьте введённые значения.");
+  return;
+ }
+
+ $("oU").textContent=fmt(U);
+ $("oI").textContent=fmt(I);
+ $("oR").textContent=fmt(R);
+ $("oP").textContent=fmt(P);
  addHistory("Ohm",U,R,I,P);
 }
+
 $("ohmCalc").onclick=ohmCalculate;
+
 $("ohmClear").onclick=()=>{
  ["ohmU","ohmI","ohmR","ohmP"].forEach(id=>$(id).value="");
  ["oU","oI","oR","oP"].forEach(id=>$(id).textContent="—");
@@ -560,101 +479,163 @@ $("ohmClear").onclick=()=>{
 
 function dividerCalc(){
  let U=num("divU"),R1=num("divR1"),R2=num("divR2");
- if(U<0||R1<=0||R2<=0){alert("Проверьте значения.");return;}
+
+ if(U<0||R1<=0||R2<=0){
+  alert("Проверьте значения.");
+  return;
+ }
+
  let I=U/(R1+R2),U1=I*R1,U2=I*R2,P2=I*I*R2;
+
  $("divOut").textContent=fmt(U2);
  $("divCurrent").textContent=fmt(I);
  $("divDrop1").textContent=fmt(U1);
  $("divPower").textContent=fmt(P2);
+
  addHistory("Divider",U,R1+R2,I,U*I);
 }
+
 $("divCalc").onclick=dividerCalc;
 
 function ledCalc(){
  let U=num("ledU"),Vf=num("ledVf"),mA=num("ledMa"),count=num("ledCount");
+
  if(U<=0||Vf<0||mA<=0||count<1||!Number.isInteger(count)){
-  alert("Проверьте параметры.");return;
+  alert("Проверьте параметры.");
+  return;
  }
+
  let drop=U-Vf*count;
- if(drop<=0){alert("Напряжения источника недостаточно для выбранного количества светодиодов.");return;}
+
+ if(drop<=0){
+  alert("Напряжения источника недостаточно для выбранного количества светодиодов.");
+  return;
+ }
+
  let I=mA/1000,R=drop/I,P=drop*I;
  let standard=[0.125,0.25,0.5,1,2,3,5,10,25,50,100];
  let recommended=standard.find(x=>x>=P*2)||P*2;
+
  $("ledR").textContent=fmt(R);
  $("ledP").textContent=fmt(P);
  $("ledRec").textContent=fmt(recommended);
  $("ledDrop").textContent=fmt(drop);
+
  addHistory("LED",U,R,I,P);
 }
+
 $("ledCalc").onclick=ledCalc;
 
 function acCalc(){
  let U=num("acU"),I=num("acI"),c=num("acCos");
- if(U<0||I<0||c<0||c>1){alert("cos φ должен быть от 0 до 1.");return;}
+
+ if(U<0||I<0||c<0||c>1){
+  alert("cos φ должен быть от 0 до 1.");
+  return;
+ }
+
  let S=U*I,P=S*c,Q=Math.sqrt(Math.max(0,S*S-P*P));
+
  $("acP").textContent=fmt(P);
  $("acS").textContent=fmt(S);
  $("acQ").textContent=fmt(Q);
  $("acAngle").textContent=fmt(Math.acos(c)*180/Math.PI);
+
  addHistory("AC 1-phase",U,U/I||0,I,P);
 }
+
 $("acCalc").onclick=acCalc;
 
 function cableCalc(){
  let type=num("cableType"),rho=num("cableMaterial");
  let L=num("cableL"),S=num("cableS"),I=num("cableI");
  let U=num("cableU"),cos=num("cableCos");
+
  if(L<0||S<=0||I<0||U<=0||cos<0||cos>1){
-  alert("Проверьте введённые параметры.");return;
+  alert("Проверьте введённые параметры.");
+  return;
  }
+
  let drop=type===1
   ? 2*I*rho*L*cos/S
   : Math.sqrt(3)*I*rho*L*cos/S;
+
  let percent=drop/U*100;
- let end=type===1?U-drop:U-drop;
+ let end=U-drop;
  let loss=type===1?I*I*(2*rho*L/S):3*I*I*(rho*L/S);
+
  $("cableDrop").textContent=fmt(drop);
  $("cablePercent").textContent=fmt(percent);
  $("cableEnd").textContent=fmt(end);
  $("cableLoss").textContent=fmt(loss);
+
  addHistory("Cable",U,2*rho*L/S,I,loss);
 }
-$("cableCalc").onclick=cableCalc;
 
-function drawGraph(id,points,xLabel,yLabel){
+$("cableCalc").onclick=cableCalc;function drawGraph(id,points,xLabel,yLabel){
  let c=$(id),ctx=c.getContext("2d"),w=c.width,h=c.height;
  ctx.clearRect(0,0,w,h);
+
  let l=65,r=25,t=25,b=45,cw=w-l-r,ch=h-t-b;
  let maxX=Math.max(...points.map(p=>p.x),1);
  let maxY=Math.max(...points.map(p=>p.y),0.00001)*1.12;
- ctx.strokeStyle="#363d44";ctx.lineWidth=1;
+
+ ctx.strokeStyle="#363d44";
+ ctx.lineWidth=1;
+
  for(let i=0;i<=5;i++){
   let y=t+ch*i/5;
-  ctx.beginPath();ctx.moveTo(l,y);ctx.lineTo(w-r,y);ctx.stroke();
+  ctx.beginPath();
+  ctx.moveTo(l,y);
+  ctx.lineTo(w-r,y);
+  ctx.stroke();
+
   let x=l+cw*i/5;
-  ctx.beginPath();ctx.moveTo(x,t);ctx.lineTo(x,h-b);ctx.stroke();
+  ctx.beginPath();
+  ctx.moveTo(x,t);
+  ctx.lineTo(x,h-b);
+  ctx.stroke();
  }
- ctx.strokeStyle="#83b94e";ctx.lineWidth=3;ctx.beginPath();
+
+ ctx.strokeStyle="#83b94e";
+ ctx.lineWidth=3;
+ ctx.beginPath();
+
  points.forEach((p,i)=>{
-  let x=l+p.x/maxX*cw,y=t+ch-p.y/maxY*ch;
-  if(i===0)ctx.moveTo(x,y);else ctx.lineTo(x,y);
+  let x=l+p.x/maxX*cw;
+  let y=t+ch-p.y/maxY*ch;
+  if(i===0)ctx.moveTo(x,y);
+  else ctx.lineTo(x,y);
  });
+
  ctx.stroke();
- ctx.fillStyle="#9ba5ad";ctx.font="13px Arial";ctx.textAlign="center";
+ ctx.fillStyle="#9ba5ad";
+ ctx.font="13px Arial";
+ ctx.textAlign="center";
  ctx.fillText(xLabel,w/2,h-10);
- ctx.save();ctx.translate(17,h/2);ctx.rotate(-Math.PI/2);ctx.fillText(yLabel,0,0);ctx.restore();
+
+ ctx.save();
+ ctx.translate(17,h/2);
+ ctx.rotate(-Math.PI/2);
+ ctx.fillText(yLabel,0,0);
+ ctx.restore();
 }
 
 function drawAllCharts(){
  if(!$("graphU"))return;
+
  let v=circuitValues(),pu=[],pr=[],pp=[];
+
  for(let i=0;i<=100;i++){
   let U=v.U*2*i/100;
   pu.push({x:U,y:U/v.R});
+
   let R=Math.max(1,v.R*2*i/100);
   pr.push({x:R,y:v.U/R});
+
   pp.push({x:U,y:U*U/v.R});
  }
+
  drawGraph("graphU",pu,"Voltage (V)","Current (A)");
  drawGraph("graphR",pr,"Resistance (Ω)","Current (A)");
  drawGraph("graphP",pp,"Voltage (V)","Power (W)");
@@ -662,30 +643,366 @@ function drawAllCharts(){
 
 function renderHistory(){
  $("historyRows").innerHTML=history.length?history.map(x=>`
- <tr><td>${x.date}</td><td>${x.type}</td><td>${fmt(x.U)}</td>
- <td>${fmt(x.R)}</td><td>${fmt(x.I)}</td><td>${fmt(x.P)}</td></tr>
+ <tr>
+ <td>${x.date}</td>
+ <td>${x.type}</td>
+ <td>${fmt(x.U)}</td>
+ <td>${fmt(x.R)}</td>
+ <td>${fmt(x.I)}</td>
+ <td>${fmt(x.P)}</td>
+ </tr>
  `).join(""):`<tr><td colspan="6" class="empty">${lang==="ru"?"История пока пуста":"No saved calculations"}</td></tr>`;
+
  updateSavedCount();
 }
 
-function updateSavedCount(){$("savedCount").textContent=history.length;}
+function updateSavedCount(){
+ $("savedCount").textContent=history.length;
+}
 
 $("clearHistory").onclick=()=>{
  if(confirm(lang==="ru"?"Удалить всю историю?":"Delete all history?")){
-  history=[];localStorage.removeItem("clHistory");renderHistory();
+  history=[];
+  localStorage.removeItem("clHistory");
+  renderHistory();
  }
 };
 
 $("exportHistory").onclick=()=>{
- if(!history.length){alert("История пуста");return;}
- let rows=[["Date","Type","Voltage","Resistance","Current","Power"],
- ...history.map(x=>[x.date,x.type,x.U,x.R,x.I,x.P])];
- let csv="\uFEFF"+rows.map(row=>row.map(x=>'"'+String(x).replaceAll('"','""')+'"').join(";")).join("\n");
+ if(!history.length){
+  alert("История пуста");
+  return;
+ }
+
+ let rows=[
+  ["Date","Type","Voltage","Resistance","Current","Power"],
+  ...history.map(x=>[x.date,x.type,x.U,x.R,x.I,x.P])
+ ];
+
+ let csv="\uFEFF"+rows.map(row=>
+  row.map(x=>'"'+String(x).replaceAll('"','""')+'"').join(";")
+ ).join("\n");
+
  let blob=new Blob([csv],{type:"text/csv;charset=utf-8"});
- let url=URL.createObjectURL(blob),a=document.createElement("a");
- a.href=url;a.download="circuitlab-history.csv";a.click();
+ let url=URL.createObjectURL(blob);
+ let a=document.createElement("a");
+
+ a.href=url;
+ a.download="circuitlab-history.csv";
+ a.click();
+
  URL.revokeObjectURL(url);
 };
+
+
+// Extended engineering tools
+
+let engineeringMode="transformer";
+
+document.querySelectorAll("[data-engmode]").forEach(btn=>{
+ btn.addEventListener("click",()=>{
+  engineeringMode=btn.dataset.engmode;
+
+  document.querySelectorAll("[data-engmode]").forEach(b=>
+   b.classList.toggle("active",b===btn)
+  );
+
+  $("engPowerLabel").textContent=
+   engineeringMode==="transformer"?"Мощность трансформатора (кВА)":
+   engineeringMode==="generator"?"Мощность генератора (кВА)":
+   "Мощность двигателя (кВт)";
+
+  $("engEfficiencyWrap").style.display=
+   engineeringMode==="motor"?"block":"none";
+
+  $("engNote").textContent=
+   engineeringMode==="transformer"
+   ?"Для трансформатора: I = S / (√3 × U). Рассчитывай отдельно для каждой стороны напряжения."
+   :engineeringMode==="generator"
+   ?"Для генератора: I = S / (√3 × U). Проверь паспортный коэффициент мощности и режим работы."
+   :"Для двигателя: I ≈ P / (√3 × U × cos φ × η). Это оценка для трёхфазного двигателя.";
+
+  $("engKva").textContent="—";
+  $("engCurrent").textContent="—";
+ });
+});
+
+$("engCalc").addEventListener("click",()=>{
+ const power=num("engPower");
+ const voltage=num("engVoltage");
+ const cos=num("engCos");
+ const eta=num("engEfficiency");
+
+ if(power<=0||voltage<=0||cos<=0||cos>1||
+ (engineeringMode==="motor"&&(eta<=0||eta>1))){
+  alert("Проверь введённые значения.");
+  return;
+ }
+
+ const kva=engineeringMode==="motor"?power/(cos*eta):power;
+
+ const current=engineeringMode==="motor"
+  ?power*1000/(Math.sqrt(3)*voltage*cos*eta)
+  :power*1000/(Math.sqrt(3)*voltage);
+
+ $("engCurrent").textContent=fmt(current);
+ $("engKva").textContent=fmt(kva);
+});
+
+$("librarySearch").addEventListener("input",()=>{
+ const q=$("librarySearch").value.toLocaleLowerCase();
+
+ document.querySelectorAll(".library-item").forEach(item=>{
+  item.style.display=
+   item.textContent.toLocaleLowerCase().includes(q)
+   ?"block":"none";
+ });
+});
+
+
+// Educational quiz
+
+const quizData=[
+ {
+  q:"Как вычисляется ток по закону Ома?",
+  o:["I = U / R","I = U × R","I = P × U"],
+  a:0,
+  e:"Ток равен напряжению, делённому на сопротивление."
+ },
+ {
+  q:"Какая единица измерения электрической мощности?",
+  o:["Ом","Ватт","Ампер"],
+  a:1,
+  e:"Мощность измеряется в ваттах (Вт)."
+ },
+ {
+  q:"Какова формула полной мощности симметричной трёхфазной сети?",
+  o:["S = U × I","S = √3 × Uл × Iл","S = I² × R"],
+  a:1,
+  e:"Для трёхфазной сети S = √3 × Uл × Iл."
+ },
+ {
+  q:"Что показывает cos φ в цепи переменного тока?",
+  o:["Коэффициент мощности","Частоту","Сопротивление изоляции"],
+  a:0,
+  e:"cos φ характеризует отношение активной мощности к полной."
+ },
+ {
+  q:"Что необходимо сделать перед работой в электроустановке?",
+  o:[
+   "Сразу начать измерения",
+   "Выполнить предусмотренные организационные и технические меры безопасности",
+   "Только надеть перчатки"
+  ],
+  a:1,
+  e:"Работы выполняют только после предусмотренных правилами мер безопасности и допуска."
+ }
+];
+
+let quizIndex=0;
+let quizScore=0;
+let quizAnswered=false;
+
+function renderQuiz(){
+ const q=quizData[quizIndex];
+
+ $("quizProgress").textContent=(quizIndex+1)+" / "+quizData.length;
+ $("quizQuestion").textContent=q.q;
+ $("quizFeedback").textContent="";
+ $("quizNext").disabled=true;
+ quizAnswered=false;
+
+ $("quizOptions").innerHTML="";
+
+ q.o.forEach((option,i)=>{
+  const b=document.createElement("button");
+  b.className="quiz-option";
+  b.textContent=option;
+
+  b.addEventListener("click",()=>{
+   if(quizAnswered)return;
+   quizAnswered=true;
+
+   [...$("quizOptions").children].forEach((x,j)=>{
+    x.disabled=true;
+    if(j===q.a)x.classList.add("correct");
+   });
+
+   if(i===q.a){
+    quizScore++;
+    $("quizFeedback").textContent="Верно! "+q.e;
+   }else{
+    b.classList.add("wrong");
+    $("quizFeedback").textContent="Неверно. "+q.e;
+   }
+
+   $("quizScore").textContent=quizScore;
+   $("quizNext").disabled=false;
+  });
+
+  $("quizOptions").appendChild(b);
+ });
+}
+
+$("quizNext").addEventListener("click",()=>{
+ if(quizIndex<quizData.length-1){
+  quizIndex++;
+  renderQuiz();
+ }else{
+  $("quizQuestion").textContent="Тест завершён!";
+  $("quizOptions").innerHTML="";
+  $("quizFeedback").textContent=
+   "Результат: "+quizScore+" из "+quizData.length+
+   ". Нажми «Начать заново», чтобы повторить.";
+  $("quizNext").disabled=true;
+ }
+});
+
+$("quizRestart").addEventListener("click",()=>{
+ quizIndex=0;
+ quizScore=0;
+ $("quizScore").textContent="0";
+ renderQuiz();
+});
+
+
+// Local workspace storage
+
+let projects=JSON.parse(localStorage.getItem("clProjects")||"[]");
+let topics=JSON.parse(localStorage.getItem("clTopics")||"[]");
+
+function renderProjects(){
+ $("projectList").innerHTML=projects.length
+  ?""
+  :"<p class='empty'>Пока нет сохранённых проектов.</p>";
+
+ projects.forEach((p,i)=>{
+  const d=document.createElement("div");
+  d.className="result";
+
+  const h=document.createElement("strong");
+  h.textContent=p.name;
+
+  const body=document.createElement("p");
+  body.textContent=p.text;
+  body.style.color="var(--muted)";
+
+  const del=document.createElement("button");
+  del.textContent="Удалить";
+
+  del.addEventListener("click",()=>{
+   projects.splice(i,1);
+   localStorage.setItem("clProjects",JSON.stringify(projects));
+   renderProjects();
+  });
+
+  d.append(h,body,del);
+  $("projectList").appendChild(d);
+ });
+}
+
+$("saveProject").addEventListener("click",()=>{
+ const name=$("projectName").value.trim();
+ const text=$("projectText").value.trim();
+
+ if(!name||!text){
+  alert("Заполни название и описание.");
+  return;
+ }
+
+ projects.unshift({
+  name,
+  text,
+  date:new Date().toISOString()
+ });
+
+ localStorage.setItem("clProjects",JSON.stringify(projects));
+
+ $("projectName").value="";
+ $("projectText").value="";
+
+ renderProjects();
+});
+
+$("exportProjects").addEventListener("click",()=>{
+ const blob=new Blob(
+  [JSON.stringify(projects,null,2)],
+  {type:"application/json"}
+ );
+
+ const url=URL.createObjectURL(blob);
+ const a=document.createElement("a");
+
+ a.href=url;
+ a.download="circuitlab-projects.json";
+ a.click();
+
+ URL.revokeObjectURL(url);
+});
+
+function renderTopics(){
+ $("communityList").innerHTML="";
+
+ if(!topics.length){
+  $("communityList").innerHTML=
+   "<p class='empty'>Черновиков пока нет.</p>";
+  return;
+ }
+
+ topics.forEach((t,i)=>{
+  const d=document.createElement("div");
+  d.className="result";
+
+  const h=document.createElement("strong");
+  h.textContent=t.title;
+
+  const p=document.createElement("p");
+  p.textContent=t.body;
+  p.style.color="var(--muted)";
+
+  const del=document.createElement("button");
+  del.textContent="Удалить";
+
+  del.addEventListener("click",()=>{
+   topics.splice(i,1);
+   localStorage.setItem("clTopics",JSON.stringify(topics));
+   renderTopics();
+  });
+
+  d.append(h,p,del);
+  $("communityList").appendChild(d);
+ });
+}
+
+$("publishTopic").addEventListener("click",()=>{
+ const title=$("communityTopic").value.trim();
+ const body=$("communityBody").value.trim();
+
+ if(!title||!body){
+  alert("Заполни тему и описание.");
+  return;
+ }
+
+ topics.unshift({
+  title,
+  body,
+  date:new Date().toISOString()
+ });
+
+ localStorage.setItem("clTopics",JSON.stringify(topics));
+
+ $("communityTopic").value="";
+ $("communityBody").value="";
+
+ renderTopics();
+});
+
+
+// Initialisation
+
+renderQuiz();
+renderProjects();
+renderTopics();
 
 calculateSim();
 ohmCalculate;
@@ -694,6 +1011,7 @@ ledCalc();
 acCalc();
 cableCalc();
 renderHistory();
+
 </script>
 </body>
 </html>
