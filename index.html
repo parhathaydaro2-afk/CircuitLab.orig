@@ -6,420 +6,92 @@
     (function(m,e,t,r,i,k,a){
         m[i]=m[i]||function(){(m[i].a=m[i].a||[]).push(arguments)};
         m[i].l=1*new Date();
-        for (var j = 0; j < document.scripts.length; j++) {
-            if (document.scripts[j].src === r) { return; }
-        }
+        for (var j = 0; j < document.scripts.length; j++) {if (document.scripts[j].src === r) { return; }}
         k=e.createElement(t),a=e.getElementsByTagName(t)[0],k.async=1,k.src=r,a.parentNode.insertBefore(k,a)
     })(window, document,'script','https://mc.yandex.ru/metrika/tag.js?id=115021368', 'ym');
 
-    ym(115021368, 'init', {
-        ssr:true,
-        webvisor:true,
-        clickmap:true,
-        ecommerce:"dataLayer",
-        referrer: document.referrer,
-        url: location.href,
-        accurateTrackBounce:true,
-        trackLinks:true
-    });
+    ym(115021368, 'init', {ssr:true, webvisor:true, clickmap:true, ecommerce:"dataLayer", referrer: document.referrer, url: location.href, accurateTrackBounce:true, trackLinks:true});
 </script>
-<noscript>
-    <div>
-        <img src="https://mc.yandex.ru/watch/115021368"
-             style="position:absolute; left:-9999px;" alt="" />
-    </div>
-</noscript>
+<noscript><div><img src="https://mc.yandex.ru/watch/115021368" style="position:absolute; left:-9999px;" alt="" /></div></noscript>
 <!-- /Yandex.Metrika counter -->
-
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>CircuitLab — Electrical Engineering Laboratory</title>
-
 <style>
 :root{
- --bg:#17191c;
- --panel:#202327;
- --panel2:#282d32;
- --border:#373d44;
- --text:#edf0eb;
- --muted:#9ba5ad;
- --green:#83b94e;
- --green2:#a5d568;
- --orange:#e5a34b;
- --blue:#65a8df;
- --red:#df7068;
+ --bg:#17191c;--panel:#202327;--panel2:#282d32;
+ --border:#373d44;--text:#edf0eb;--muted:#9ba5ad;
+ --green:#83b94e;--green2:#a5d568;--orange:#e5a34b;
+ --blue:#65a8df;--red:#df7068;
 }
-
 *{box-sizing:border-box}
-
-body{
- margin:0;
- background:var(--bg);
- color:var(--text);
- font-family:Arial,sans-serif
-}
-
-header{
- height:65px;
- background:var(--panel);
- border-bottom:1px solid var(--border);
- display:flex;
- align-items:center;
- justify-content:space-between;
- padding:0 4%;
- position:sticky;
- top:0;
- z-index:10
-}
-
-.logo{
- font-size:24px;
- font-weight:800;
- letter-spacing:-1px
-}
-
+body{margin:0;background:var(--bg);color:var(--text);font-family:Arial,sans-serif}
+header{height:65px;background:var(--panel);border-bottom:1px solid var(--border);display:flex;align-items:center;justify-content:space-between;padding:0 4%;position:sticky;top:0;z-index:10}
+.logo{font-size:24px;font-weight:800;letter-spacing:-1px}
 .logo span{color:var(--green)}
-
-.header-right{
- display:flex;
- gap:10px;
- align-items:center
-}
-
+.header-right{display:flex;gap:10px;align-items:center}
 select,button,input{font:inherit}
-
-select,button{
- background:var(--panel2);
- color:var(--text);
- border:1px solid var(--border);
- border-radius:6px;
- padding:10px 13px;
- cursor:pointer
-}
-
+select,button{background:var(--panel2);color:var(--text);border:1px solid var(--border);border-radius:6px;padding:10px 13px;cursor:pointer}
 button:hover,select:hover{border-color:var(--green)}
-
-button.active,.primary{
- background:var(--green);
- color:#172014;
- border-color:var(--green);
- font-weight:bold
-}
-
-.container{
- max-width:1450px;
- margin:auto;
- padding:25px 20px
-}
-
+button.active,.primary{background:var(--green);color:#172014;border-color:var(--green);font-weight:bold}
+.container{max-width:1450px;margin:auto;padding:25px 20px}
 .hero{margin-bottom:25px}
-
-.hero h1{
- font-size:29px;
- margin:0 0 8px
-}
-
-.hero p{
- color:var(--muted);
- margin:0;
- line-height:1.6
-}
-
-.stats{
- display:grid;
- grid-template-columns:repeat(4,1fr);
- gap:12px;
- margin-bottom:22px
-}
-
-.stat{
- background:var(--panel);
- border:1px solid var(--border);
- border-radius:8px;
- padding:16px
-}
-
-.stat small{
- display:block;
- color:var(--muted);
- margin-bottom:9px
-}
-
-.stat strong{
- font-size:22px;
- color:var(--green2)
-}
-
-.workspace{
- display:grid;
- grid-template-columns:225px 1fr;
- gap:18px
-}
-
-.sidebar{
- background:var(--panel);
- border:1px solid var(--border);
- border-radius:9px;
- padding:12px;
- height:max-content;
- position:sticky;
- top:80px
-}
-
-.sidebar-title{
- font-size:11px;
- color:var(--muted);
- padding:12px 10px 8px;
- text-transform:uppercase;
- letter-spacing:1px
-}
-
-.navbtn{
- display:block;
- width:100%;
- text-align:left;
- margin:3px 0;
- background:transparent;
- border-color:transparent;
- color:var(--muted);
- padding:12px
-}
-
-.navbtn.active{
- background:#303b2c;
- color:var(--green2);
- border-color:#45583b
-}
-
+.hero h1{font-size:29px;margin:0 0 8px}
+.hero p{color:var(--muted);margin:0;line-height:1.6}
+.stats{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin-bottom:22px}
+.stat{background:var(--panel);border:1px solid var(--border);border-radius:8px;padding:16px}
+.stat small{display:block;color:var(--muted);margin-bottom:9px}
+.stat strong{font-size:22px;color:var(--green2)}
+.workspace{display:grid;grid-template-columns:225px 1fr;gap:18px}
+.sidebar{background:var(--panel);border:1px solid var(--border);border-radius:9px;padding:12px;height:max-content;position:sticky;top:80px}
+.sidebar-title{font-size:11px;color:var(--muted);padding:12px 10px 8px;text-transform:uppercase;letter-spacing:1px}
+.navbtn{display:block;width:100%;text-align:left;margin:3px 0;background:transparent;border-color:transparent;color:var(--muted);padding:12px}
+.navbtn.active{background:#303b2c;color:var(--green2);border-color:#45583b}
 .navbtn:hover{color:white}
-
 .content{min-width:0}
-
 .page{display:none}
 .page.active{display:block}
-
-.panel{
- background:var(--panel);
- border:1px solid var(--border);
- border-radius:9px;
- padding:20px;
- margin-bottom:17px
-}
-
-.panel h2{
- font-size:18px;
- margin:0 0 18px
-}
-
-.panel h3{
- font-size:15px;
- margin:18px 0 12px
-}
-
-.grid2{
- display:grid;
- grid-template-columns:1fr 1fr;
- gap:15px
-}
-
-.grid3{
- display:grid;
- grid-template-columns:repeat(3,1fr);
- gap:12px
-}
-
+.panel{background:var(--panel);border:1px solid var(--border);border-radius:9px;padding:20px;margin-bottom:17px}
+.panel h2{font-size:18px;margin:0 0 18px}
+.panel h3{font-size:15px;margin:18px 0 12px}
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:15px}
+.grid3{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}
 .field{margin:15px 0}
-
-.field label{
- display:block;
- color:var(--muted);
- font-size:13px;
- margin-bottom:8px
-}
-
-.field input[type=number],
-.field select{
- width:100%;
- background:#191c20;
- border:1px solid var(--border);
- border-radius:6px;
- color:white;
- padding:11px
-}
-
-.field input[type=range]{
- width:100%;
- accent-color:var(--green)
-}
-
-.range-head{
- display:flex;
- justify-content:space-between;
- gap:10px;
- margin-bottom:8px
-}
-
+.field label{display:block;color:var(--muted);font-size:13px;margin-bottom:8px}
+.field input[type=number],.field select{width:100%;background:#191c20;border:1px solid var(--border);border-radius:6px;color:white;padding:11px}
+.field input[type=range]{width:100%;accent-color:var(--green)}
+.range-head{display:flex;justify-content:space-between;gap:10px;margin-bottom:8px}
 .range-head strong{color:var(--green2)}
-
-.result-grid{
- display:grid;
- grid-template-columns:repeat(2,1fr);
- gap:10px
-}
-
-.result{
- background:#191c20;
- border:1px solid var(--border);
- border-radius:7px;
- padding:14px;
- min-width:0
-}
-
-.result small{
- display:block;
- color:var(--muted);
- font-size:12px;
- margin-bottom:9px
-}
-
-.result strong{
- font-size:22px;
- color:var(--green2);
- overflow-wrap:anywhere
-}
-
-.result em{
- font-size:12px;
- color:var(--muted);
- font-style:normal
-}
-
-.actions{
- display:flex;
- gap:9px;
- flex-wrap:wrap;
- margin-top:17px
-}
-
-.note{
- background:#282d32;
- border-left:3px solid var(--orange);
- padding:12px;
- color:var(--muted);
- font-size:13px;
- line-height:1.6;
- border-radius:4px;
- margin-top:14px
-}
-
-.good{color:var(--green2)}
-.warning{color:var(--orange)}
-
-.diagram{
- background:#191c20;
- border:1px solid var(--border);
- border-radius:8px;
- padding:10px;
- overflow:hidden
-}
-
-svg{
- display:block;
- width:100%;
- max-height:280px
-}
-
-.wire{
- stroke:#aab2b7;
- stroke-width:3;
- fill:none
-}
-
-.comp{
- stroke:var(--green);
- stroke-width:3;
- fill:#202327
-}
-
-.txt{
- fill:#edf0eb;
- font-size:14px
-}
-
-.tabs{
- display:flex;
- gap:8px;
- flex-wrap:wrap;
- margin-bottom:17px
-}
-
-.tabs button{
- flex:1;
- min-width:100px
-}
-
-canvas{
- width:100%;
- height:260px;
- background:#191c20;
- border:1px solid var(--border);
- border-radius:7px
-}
-
-table{
- width:100%;
- border-collapse:collapse;
- font-size:13px
-}
-
-th,td{
- padding:11px;
- border-bottom:1px solid var(--border);
- text-align:left
-}
-
-th{
- color:var(--muted);
- font-weight:500
-}
-
+.result-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:10px}
+.result{background:#191c20;border:1px solid var(--border);border-radius:7px;padding:14px;min-width:0}
+.result small{display:block;color:var(--muted);font-size:12px;margin-bottom:9px}
+.result strong{font-size:22px;color:var(--green2);overflow-wrap:anywhere}
+.result em{font-size:12px;color:var(--muted);font-style:normal}
+.actions{display:flex;gap:9px;flex-wrap:wrap;margin-top:17px}
+.note{background:#282d32;border-left:3px solid var(--orange);padding:12px;color:var(--muted);font-size:13px;line-height:1.6;border-radius:4px;margin-top:14px}
+.good{color:var(--green2)}.warning{color:var(--orange)}
+.diagram{background:#191c20;border:1px solid var(--border);border-radius:8px;padding:10px;overflow:hidden}
+svg{display:block;width:100%;max-height:280px}
+.wire{stroke:#aab2b7;stroke-width:3;fill:none}
+.comp{stroke:var(--green);stroke-width:3;fill:#202327}
+.txt{fill:#edf0eb;font-size:14px}
+.tabs{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:17px}
+.tabs button{flex:1;min-width:100px}
+canvas{width:100%;height:260px;background:#191c20;border:1px solid var(--border);border-radius:7px}
+table{width:100%;border-collapse:collapse;font-size:13px}
+th,td{padding:11px;border-bottom:1px solid var(--border);text-align:left}
+th{color:var(--muted);font-weight:500}
 .table-wrap{overflow-x:auto}
-
-.formula{
- background:#191c20;
- border:1px solid var(--border);
- padding:13px;
- border-radius:6px;
- margin:8px 0;
- line-height:1.7
-}
-
+.formula{background:#191c20;border:1px solid var(--border);padding:13px;border-radius:6px;margin:8px 0;line-height:1.7}
 .formula strong{color:var(--green2)}
-
-.empty{
- text-align:center;
- color:var(--muted);
- padding:20px
-}
-
-footer{
- text-align:center;
- color:var(--muted);
- padding:30px;
- font-size:12px
-}
-
+.empty{text-align:center;color:var(--muted);padding:20px}
+footer{text-align:center;color:var(--muted);padding:30px;font-size:12px}
 @media(max-width:900px){
  .workspace{grid-template-columns:1fr}
- .sidebar{
-  position:static;
-  display:grid;
-  grid-template-columns:repeat(2,1fr)
- }
+ .sidebar{position:static;display:grid;grid-template-columns:repeat(2,1fr)}
  .sidebar-title{grid-column:1/-1}
  .stats{grid-template-columns:repeat(2,1fr)}
 }
-
 @media(max-width:600px){
  .container{padding:15px 10px}
  .grid2,.grid3{grid-template-columns:1fr}
@@ -430,7 +102,6 @@ footer{
 }
 </style>
 </head>
-
 <body>
 
 <header>
@@ -444,12 +115,9 @@ footer{
 </header>
 
 <div class="container">
-
  <section class="hero">
   <h1 data-t="hero">Электротехническая лаборатория</h1>
-  <p data-t="subtitle">
-   Интерактивные расчёты, моделирование электрических цепей и инженерные инструменты.
-  </p>
+  <p data-t="subtitle">Интерактивные расчёты, моделирование электрических цепей и инженерные инструменты.</p>
  </section>
 
  <div class="stats">
@@ -460,7 +128,6 @@ footer{
  </div>
 
  <div class="workspace">
-
   <aside class="sidebar">
    <div class="sidebar-title" data-t="menu">ЛАБОРАТОРИЯ</div>
    <button class="navbtn active" data-page="sim" data-t="nav1">⚡ Симулятор цепей</button>
@@ -480,13 +147,11 @@ footer{
    <section class="page active" id="page-sim">
     <div class="panel">
      <h2 data-t="simTitle">Симулятор электрических цепей</h2>
-
      <div class="tabs">
       <button class="active" data-mode="series" data-t="series">Последовательно</button>
       <button data-mode="parallel" data-t="parallel">Параллельно</button>
       <button data-mode="mixed" data-t="mixed">Смешанное</button>
      </div>
-
      <div class="diagram">
       <svg id="circuitSvg" viewBox="0 0 600 240">
        <path class="wire" d="M80 55 H180 M260 55 H340 M420 55 H520 V190 H80 V145"/>
@@ -503,46 +168,37 @@ footer{
        <text x="300" y="220" text-anchor="middle" class="txt" id="dMode">SERIES</text>
       </svg>
      </div>
-
      <div class="grid3">
       <div class="field">
        <div class="range-head"><label>U (V)</label><strong id="uShow">12</strong></div>
        <input type="range" id="simU" min="1" max="400" value="12">
       </div>
-
       <div class="field">
        <div class="range-head"><label>R1 (Ω)</label><strong id="r1Show">100</strong></div>
        <input type="range" id="simR1" min="1" max="5000" value="100">
       </div>
-
       <div class="field">
        <div class="range-head"><label>R2 (Ω)</label><strong id="r2Show">200</strong></div>
        <input type="range" id="simR2" min="1" max="5000" value="200">
       </div>
      </div>
-
      <div class="field">
       <div class="range-head"><label>R3 (Ω)</label><strong id="r3Show">300</strong></div>
       <input type="range" id="simR3" min="1" max="5000" value="300">
      </div>
-
      <div class="result-grid">
       <div class="result"><small data-t="totalR">Общее сопротивление</small><strong id="simRT">600</strong><em> Ω</em></div>
       <div class="result"><small data-t="totalI">Общий ток</small><strong id="simIT">0.02</strong><em> A</em></div>
       <div class="result"><small data-t="totalP">Общая мощность</small><strong id="simPT">0.24</strong><em> W</em></div>
       <div class="result"><small data-t="conductance">Проводимость</small><strong id="simG">0.0017</strong><em> S</em></div>
      </div>
-
      <h3 data-t="branches">Параметры элементов</h3>
      <div class="table-wrap">
       <table>
-       <thead>
-        <tr><th>Элемент</th><th>R (Ω)</th><th>U (V)</th><th>I (A)</th><th>P (W)</th></tr>
-       </thead>
+       <thead><tr><th>Элемент</th><th>R (Ω)</th><th>U (V)</th><th>I (A)</th><th>P (W)</th></tr></thead>
        <tbody id="branchRows"></tbody>
       </table>
      </div>
-
      <div class="actions">
       <button class="primary" id="saveSim" data-t="save">Сохранить расчёт</button>
       <button id="resetSim" data-t="reset">Сбросить</button>
@@ -554,32 +210,21 @@ footer{
    <section class="page" id="page-ohm">
     <div class="panel">
      <h2 data-t="ohmTitle">Калькулятор закона Ома</h2>
-     <p style="color:var(--muted)" data-t="ohmDesc">
-      Введи любые два известных параметра. Остальные значения будут рассчитаны автоматически.
-     </p>
-
+     <p style="color:var(--muted)" data-t="ohmDesc">Введи любые два известных параметра. Остальные значения будут рассчитаны автоматически.</p>
      <div class="grid2">
       <div class="field"><label>Напряжение U (V)</label><input type="number" id="ohmU" value="12" min="0"></div>
       <div class="field"><label>Ток I (A)</label><input type="number" id="ohmI" value="2" min="0"></div>
       <div class="field"><label>Сопротивление R (Ω)</label><input type="number" id="ohmR" placeholder="Авто"></div>
       <div class="field"><label>Мощность P (W)</label><input type="number" id="ohmP" placeholder="Авто"></div>
      </div>
-
-     <div class="actions">
-      <button class="primary" id="ohmCalc" data-t="calculate">Рассчитать</button>
-      <button id="ohmClear" data-t="clear">Очистить</button>
-     </div>
-
+     <div class="actions"><button class="primary" id="ohmCalc" data-t="calculate">Рассчитать</button><button id="ohmClear" data-t="clear">Очистить</button></div>
      <div class="result-grid" style="margin-top:18px">
       <div class="result"><small>U</small><strong id="oU">12</strong><em> V</em></div>
       <div class="result"><small>I</small><strong id="oI">2</strong><em> A</em></div>
       <div class="result"><small>R</small><strong id="oR">6</strong><em> Ω</em></div>
       <div class="result"><small>P</small><strong id="oP">24</strong><em> W</em></div>
      </div>
-
-     <div class="note" data-t="ohmNote">
-      Калькулятор использует закон Ома и формулы электрической мощности.
-     </div>
+     <div class="note" data-t="ohmNote">Калькулятор использует закон Ома и формулы электрической мощности.</div>
     </div>
    </section>
 
@@ -587,22 +232,18 @@ footer{
    <section class="page" id="page-divider">
     <div class="panel">
      <h2 data-t="dividerTitle">Делитель напряжения</h2>
-
      <div class="grid2">
       <div class="field"><label>Входное напряжение Uвх (V)</label><input type="number" id="divU" value="24" min="0"></div>
       <div class="field"><label>R1 (Ω)</label><input type="number" id="divR1" value="1000" min="0.001"></div>
       <div class="field"><label>R2 (Ω)</label><input type="number" id="divR2" value="2000" min="0.001"></div>
      </div>
-
      <button class="primary" id="divCalc" data-t="calculate">Рассчитать</button>
-
      <div class="result-grid" style="margin-top:18px">
       <div class="result"><small>Uвых на R2</small><strong id="divOut">16</strong><em> V</em></div>
       <div class="result"><small>Ток цепи</small><strong id="divCurrent">0.008</strong><em> A</em></div>
       <div class="result"><small>Падение на R1</small><strong id="divDrop1">8</strong><em> V</em></div>
       <div class="result"><small>Мощность R2</small><strong id="divPower">0.128</strong><em> W</em></div>
      </div>
-
      <div class="formula">Uвых = Uвх × R2 / (R1 + R2)</div>
     </div>
    </section>
@@ -611,26 +252,20 @@ footer{
    <section class="page" id="page-led">
     <div class="panel">
      <h2 data-t="ledTitle">Калькулятор светодиода</h2>
-
      <div class="grid2">
       <div class="field"><label>Напряжение источника (V)</label><input id="ledU" type="number" value="12" min="0"></div>
       <div class="field"><label>Падение напряжения LED (V)</label><input id="ledVf" type="number" value="2" min="0"></div>
       <div class="field"><label>Рабочий ток LED (mA)</label><input id="ledMa" type="number" value="20" min="0.001"></div>
       <div class="field"><label>Количество светодиодов последовательно</label><input id="ledCount" type="number" value="1" min="1" max="100"></div>
      </div>
-
      <button class="primary" id="ledCalc" data-t="calculate">Рассчитать</button>
-
      <div class="result-grid" style="margin-top:18px">
       <div class="result"><small>Нужное сопротивление</small><strong id="ledR">500</strong><em> Ω</em></div>
       <div class="result"><small>Мощность резистора</small><strong id="ledP">0.2</strong><em> W</em></div>
       <div class="result"><small>Рекомендуемая мощность*</small><strong id="ledRec">0.5</strong><em> W</em></div>
       <div class="result"><small>Падение на резисторе</small><strong id="ledDrop">10</strong><em> V</em></div>
      </div>
-
-     <div class="note">
-      * Рекомендуемый номинал мощности — ближайший стандартный вариант с запасом. Проверь допустимый ток и охлаждение LED.
-     </div>
+     <div class="note">* Рекомендуемый номинал мощности — ближайший стандартный вариант с запасом. Проверь допустимый ток и охлаждение LED.</div>
     </div>
    </section>
 
@@ -638,26 +273,20 @@ footer{
    <section class="page" id="page-ac">
     <div class="panel">
      <h2 data-t="acTitle">Расчёт однофазной AC-сети</h2>
-
      <div class="grid2">
       <div class="field"><label>Напряжение U (V)</label><input type="number" id="acU" value="230" min="0"></div>
       <div class="field"><label>Ток I (A)</label><input type="number" id="acI" value="10" min="0"></div>
       <div class="field"><label>Коэффициент мощности cos φ</label><input type="number" id="acCos" value="0.9" min="0" max="1" step="0.01"></div>
       <div class="field"><label>Частота (Hz)</label><input type="number" id="acHz" value="50" min="0"></div>
      </div>
-
      <button class="primary" id="acCalc" data-t="calculate">Рассчитать</button>
-
      <div class="result-grid" style="margin-top:18px">
       <div class="result"><small>Активная мощность P</small><strong id="acP">2070</strong><em> W</em></div>
       <div class="result"><small>Полная мощность S</small><strong id="acS">2300</strong><em> VA</em></div>
       <div class="result"><small>Реактивная мощность Q</small><strong id="acQ">1000</strong><em> var</em></div>
       <div class="result"><small>Угол φ</small><strong id="acAngle">25.84</strong><em> °</em></div>
      </div>
-
-     <div class="note">
-      Расчёт для однофазной синусоидальной сети. Для нелинейной нагрузки и искажённых токов могут потребоваться дополнительные параметры.
-     </div>
+     <div class="note">Расчёт для однофазной синусоидальной сети. Для нелинейной нагрузки и искажённых токов могут потребоваться дополнительные параметры.</div>
     </div>
    </section>
 
@@ -665,43 +294,27 @@ footer{
    <section class="page" id="page-cable">
     <div class="panel">
      <h2 data-t="cableTitle">Расчёт падения напряжения в кабеле</h2>
-
      <div class="grid2">
-      <div class="field">
-       <label>Система</label>
-       <select id="cableType">
-        <option value="1">Однофазная, 2 проводника</option>
-        <option value="3">Трёхфазная, 3 фазы</option>
-       </select>
+      <div class="field"><label>Система</label>
+       <select id="cableType"><option value="1">Однофазная, 2 проводника</option><option value="3">Трёхфазная, 3 фазы</option></select>
       </div>
-
-      <div class="field">
-       <label>Материал проводника</label>
-       <select id="cableMaterial">
-        <option value="0.0175">Медь</option>
-        <option value="0.0282">Алюминий</option>
-       </select>
+      <div class="field"><label>Материал проводника</label>
+       <select id="cableMaterial"><option value="0.0175">Медь</option><option value="0.0282">Алюминий</option></select>
       </div>
-
       <div class="field"><label>Длина трассы в одну сторону (m)</label><input type="number" id="cableL" value="30" min="0"></div>
       <div class="field"><label>Сечение проводника (mm²)</label><input type="number" id="cableS" value="4" min="0.001"></div>
       <div class="field"><label>Ток нагрузки (A)</label><input type="number" id="cableI" value="20" min="0"></div>
       <div class="field"><label>Напряжение сети (V)</label><input type="number" id="cableU" value="230" min="0"></div>
       <div class="field"><label>cos φ (для AC)</label><input type="number" id="cableCos" value="1" min="0" max="1" step="0.01"></div>
      </div>
-
      <button class="primary" id="cableCalc" data-t="calculate">Рассчитать</button>
-
      <div class="result-grid" style="margin-top:18px">
       <div class="result"><small>Падение напряжения</small><strong id="cableDrop">5.25</strong><em> V</em></div>
       <div class="result"><small>Падение напряжения</small><strong id="cablePercent">2.28</strong><em> %</em></div>
       <div class="result"><small>Напряжение в конце линии</small><strong id="cableEnd">224.75</strong><em> V</em></div>
       <div class="result"><small>Потери мощности (приближённо)</small><strong id="cableLoss">105</strong><em> W</em></div>
      </div>
-
-     <div class="note">
-      Расчёт по активному сопротивлению проводника при заданном удельном сопротивлении. Не учитывает реактивное сопротивление, температуру, способ прокладки и переходные сопротивления. Это не заменяет проверку допустимого длительного тока, защиты и условий монтажа.
-     </div>
+     <div class="note">Расчёт по активному сопротивлению проводника при заданном удельном сопротивлении. Не учитывает реактивное сопротивление, температуру, способ прокладки и переходные сопротивления. Это не заменяет проверку допустимого длительного тока, защиты и условий монтажа.</div>
     </div>
    </section>
 
@@ -715,9 +328,7 @@ footer{
      <canvas id="graphR" width="1000" height="300"></canvas>
      <h3>P = f(U) — мощность от напряжения</h3>
      <canvas id="graphP" width="1000" height="300"></canvas>
-     <p style="color:var(--muted);font-size:12px">
-      Графики симулятора используют текущие значения напряжения и сопротивления.
-     </p>
+     <p style="color:var(--muted);font-size:12px">Графики симулятора используют текущие значения напряжения и сопротивления.</p>
     </div>
    </section>
 
@@ -725,16 +336,12 @@ footer{
    <section class="page" id="page-history">
     <div class="panel">
      <h2 data-t="historyTitle">История расчётов</h2>
-
      <div class="table-wrap">
       <table>
-       <thead>
-        <tr><th>Дата</th><th>Тип</th><th>U</th><th>R</th><th>I</th><th>P</th></tr>
-       </thead>
+       <thead><tr><th>Дата</th><th>Тип</th><th>U</th><th>R</th><th>I</th><th>P</th></tr></thead>
        <tbody id="historyRows"></tbody>
       </table>
      </div>
-
      <div class="actions">
       <button class="primary" id="exportHistory" data-t="export">Экспорт CSV</button>
       <button id="clearHistory" data-t="clearHistory">Очистить историю</button>
@@ -746,33 +353,25 @@ footer{
    <section class="page" id="page-formulas">
     <div class="panel">
      <h2 data-t="formulaTitle">Справочник электротехнических формул</h2>
-
      <h3>Закон Ома</h3>
      <div class="formula">I = U / R</div>
      <div class="formula">U = I × R</div>
      <div class="formula">R = U / I</div>
-
      <h3>Электрическая мощность</h3>
      <div class="formula">P = U × I</div>
      <div class="formula">P = I² × R</div>
      <div class="formula">P = U² / R</div>
-
      <h3>Соединение резисторов</h3>
      <div class="formula">Последовательно: Rобщ = R1 + R2 + ...</div>
      <div class="formula">Параллельно: 1/Rобщ = 1/R1 + 1/R2 + ...</div>
-
      <h3>Переменный ток</h3>
      <div class="formula">Однофазная: P = U × I × cos φ</div>
      <div class="formula">Трёхфазная: P = √3 × Uл × Iл × cos φ</div>
-
      <h3>Кабель</h3>
      <div class="formula">R = ρ × L / S</div>
      <div class="formula">ΔU однофазная (приближённо): 2 × I × ρ × L / S</div>
      <div class="formula">ΔU трёхфазная (приближённо): √3 × I × ρ × L / S</div>
-
-     <div class="note">
-      Формулы приведены для базовых расчётов. Для реального проектирования учитывай стандарты, температуру, материал, реактивную составляющую, способ прокладки и характеристики защитных аппаратов.
-     </div>
+     <div class="note">Формулы приведены для базовых расчётов. Для реального проектирования учитывай стандарты, температуру, материал, реактивную составляющую, способ прокладки и характеристики защитных аппаратов.</div>
     </div>
    </section>
 
@@ -780,17 +379,12 @@ footer{
  </div>
 </div>
 
-<footer>
- CircuitLab © 2026 · Free Electrical Engineering Laboratory · Educational use
-</footer>
+<footer>CircuitLab © 2026 · Free Electrical Engineering Laboratory · Educational use</footer>
 
 <script>
 const $=id=>document.getElementById(id);
 const num=id=>Number($(id).value);
-const fmt=n=>Number.isFinite(n)
- ? Number(n).toLocaleString("en-US",{maximumFractionDigits:4})
- : "—";
-
+const fmt=n=>Number.isFinite(n)?Number(n).toLocaleString("en-US",{maximumFractionDigits:4}):"—";
 let mode="series";
 let history=JSON.parse(localStorage.getItem("clHistory")||"[]");
 let lang="ru";
@@ -799,95 +393,44 @@ const translations={
  ru:{
   hero:"Электротехническая лаборатория",
   subtitle:"Интерактивные расчёты, моделирование электрических цепей и инженерные инструменты.",
-  stat1:"Инструменты",
-  stat2:"Режим доступа",
-  stat3:"Сохранённые расчёты",
-  stat4:"Версия",
-  menu:"ЛАБОРАТОРИЯ",
-  nav1:"⚡ Симулятор цепей",
-  nav2:"Закон Ома",
-  nav3:"Делитель напряжения",
-  nav4:"Расчёт светодиода",
-  nav5:"AC мощность",
-  nav6:"Расчёт кабеля",
-  nav7:"Графики",
-  nav8:"История",
-  nav9:"Справочник формул",
-  simTitle:"Симулятор электрических цепей",
-  series:"Последовательно",
-  parallel:"Параллельно",
-  mixed:"Смешанное",
-  totalR:"Общее сопротивление",
-  totalI:"Общий ток",
-  totalP:"Общая мощность",
-  conductance:"Проводимость",
-  branches:"Параметры элементов",
-  save:"Сохранить расчёт",
-  reset:"Сбросить",
-  ohmTitle:"Калькулятор закона Ома",
-  ohmDesc:"Введи любые два известных параметра. Остальные значения будут рассчитаны автоматически.",
+  stat1:"Инструменты",stat2:"Режим доступа",stat3:"Сохранённые расчёты",stat4:"Версия",
+  menu:"ЛАБОРАТОРИЯ",nav1:"⚡ Симулятор цепей",nav2:"Закон Ома",
+  nav3:"Делитель напряжения",nav4:"Расчёт светодиода",nav5:"AC мощность",
+  nav6:"Расчёт кабеля",nav7:"Графики",nav8:"История",nav9:"Справочник формул",
+  simTitle:"Симулятор электрических цепей",series:"Последовательно",
+  parallel:"Параллельно",mixed:"Смешанное",totalR:"Общее сопротивление",
+  totalI:"Общий ток",totalP:"Общая мощность",conductance:"Проводимость",
+  branches:"Параметры элементов",save:"Сохранить расчёт",reset:"Сбросить",
+  ohmTitle:"Калькулятор закона Ома",ohmDesc:"Введи любые два известных параметра. Остальные значения будут рассчитаны автоматически.",
   ohmNote:"Калькулятор использует закон Ома и формулы электрической мощности.",
-  dividerTitle:"Делитель напряжения",
-  ledTitle:"Калькулятор светодиода",
-  acTitle:"Расчёт однофазной AC-сети",
-  cableTitle:"Расчёт падения напряжения в кабеле",
-  calculate:"Рассчитать",
-  clear:"Очистить",
-  chartTitle:"Графики электрических характеристик",
-  historyTitle:"История расчётов",
-  export:"Экспорт CSV",
-  clearHistory:"Очистить историю",
-  formulaTitle:"Справочник электротехнических формул"
+  dividerTitle:"Делитель напряжения",ledTitle:"Калькулятор светодиода",
+  acTitle:"Расчёт однофазной AC-сети",cableTitle:"Расчёт падения напряжения в кабеле",
+  calculate:"Рассчитать",clear:"Очистить",chartTitle:"Графики электрических характеристик",
+  historyTitle:"История расчётов",export:"Экспорт CSV",
+  clearHistory:"Очистить историю",formulaTitle:"Справочник электротехнических формул"
  },
  en:{
   hero:"Electrical Engineering Laboratory",
   subtitle:"Interactive calculations, circuit simulation and engineering tools.",
-  stat1:"Tools",
-  stat2:"Access",
-  stat3:"Saved calculations",
-  stat4:"Version",
-  menu:"LABORATORY",
-  nav1:"⚡ Circuit simulator",
-  nav2:"Ohm's law",
-  nav3:"Voltage divider",
-  nav4:"LED calculator",
-  nav5:"AC power",
-  nav6:"Cable calculation",
-  nav7:"Charts",
-  nav8:"History",
-  nav9:"Formula reference",
-  simTitle:"Electrical circuit simulator",
-  series:"Series",
-  parallel:"Parallel",
-  mixed:"Mixed",
-  totalR:"Total resistance",
-  totalI:"Total current",
-  totalP:"Total power",
-  conductance:"Conductance",
-  branches:"Component parameters",
-  save:"Save calculation",
-  reset:"Reset",
-  ohmTitle:"Ohm's law calculator",
-  ohmDesc:"Enter any two known parameters. Other values will be calculated automatically.",
+  stat1:"Tools",stat2:"Access",stat3:"Saved calculations",stat4:"Version",
+  menu:"LABORATORY",nav1:"⚡ Circuit simulator",nav2:"Ohm's law",
+  nav3:"Voltage divider",nav4:"LED calculator",nav5:"AC power",
+  nav6:"Cable calculation",nav7:"Charts",nav8:"History",nav9:"Formula reference",
+  simTitle:"Electrical circuit simulator",series:"Series",
+  parallel:"Parallel",mixed:"Mixed",totalR:"Total resistance",
+  totalI:"Total current",totalP:"Total power",conductance:"Conductance",
+  branches:"Component parameters",save:"Save calculation",reset:"Reset",
+  ohmTitle:"Ohm's law calculator",ohmDesc:"Enter any two known parameters. Other values will be calculated automatically.",
   ohmNote:"This calculator uses Ohm's law and electrical power formulas.",
-  dividerTitle:"Voltage divider",
-  ledTitle:"LED resistor calculator",
-  acTitle:"Single-phase AC power",
-  cableTitle:"Cable voltage drop calculation",
-  calculate:"Calculate",
-  clear:"Clear",
-  chartTitle:"Electrical characteristics graphs",
-  historyTitle:"Calculation history",
-  export:"Export CSV",
-  clearHistory:"Clear history",
-  formulaTitle:"Electrical formula reference"
+  dividerTitle:"Voltage divider",ledTitle:"LED resistor calculator",
+  acTitle:"Single-phase AC power",cableTitle:"Cable voltage drop calculation",
+  calculate:"Calculate",clear:"Clear",chartTitle:"Electrical characteristics graphs",
+  historyTitle:"Calculation history",export:"Export CSV",
+  clearHistory:"Clear history",formulaTitle:"Electrical formula reference"
  }
 };
 
-function tr(key){
- return translations[lang][key]||key;
-}
-
+function tr(key){return translations[lang][key]||key}
 function setLanguage(){
  lang=$("language").value;
  document.documentElement.lang=lang;
@@ -906,7 +449,6 @@ document.querySelectorAll(".navbtn").forEach(btn=>{
   if(btn.dataset.page==="history")renderHistory();
  };
 });
-
 $("language").onchange=setLanguage;
 
 document.querySelectorAll("[data-mode]").forEach(btn=>{
@@ -918,12 +460,8 @@ document.querySelectorAll("[data-mode]").forEach(btn=>{
 });
 
 function circuitValues(){
- let U=num("simU");
- let R1=num("simR1");
- let R2=num("simR2");
- let R3=num("simR3");
+ let U=num("simU"),R1=num("simR1"),R2=num("simR2"),R3=num("simR3");
  let R,voltages=[],currents=[];
-
  if(mode==="series"){
   R=R1+R2+R3;
   let I=U/R;
@@ -943,49 +481,35 @@ function circuitValues(){
   voltages=[U1,Ubranch,Ubranch];
   currents=[I,Ubranch/R2,Ubranch/R3];
  }
-
- let I=U/R;
- let P=U*I;
-
+ let I=U/R,P=U*I;
  return {U,R1,R2,R3,R,I,P,G:1/R,voltages,currents};
 }
 
 function calculateSim(){
  let v=circuitValues();
-
  $("uShow").textContent=v.U;
  $("r1Show").textContent=v.R1;
  $("r2Show").textContent=v.R2;
  $("r3Show").textContent=v.R3;
-
  $("dR1").textContent=v.R1+" Ω";
  $("dR2").textContent=v.R2+" Ω";
  $("dMode").textContent=mode.toUpperCase();
-
  $("simRT").textContent=fmt(v.R);
  $("simIT").textContent=fmt(v.I);
  $("simPT").textContent=fmt(v.P);
  $("simG").textContent=fmt(v.G);
 
  $("branchRows").innerHTML=[v.R1,v.R2,v.R3].map((r,i)=>{
-  let I=v.currents[i];
-  let U=v.voltages[i];
+  let I=v.currents[i],U=v.voltages[i];
   return `<tr><td>R${i+1}</td><td>${fmt(r)}</td><td>${fmt(U)}</td><td>${fmt(I)}</td><td>${fmt(U*I)}</td></tr>`;
  }).join("");
-
  drawAllCharts();
 }
 
-["simU","simR1","simR2","simR3"].forEach(id=>{
- $(id).addEventListener("input",calculateSim);
-});
+["simU","simR1","simR2","simR3"].forEach(id=>$(id).addEventListener("input",calculateSim));
 
 function addHistory(type,U,R,I,P){
- history.unshift({
-  date:new Date().toLocaleString(),
-  type,U,R,I,P
- });
-
+ history.unshift({date:new Date().toLocaleString(),type,U,R,I,P});
  history=history.slice(0,200);
  localStorage.setItem("clHistory",JSON.stringify(history));
  updateSavedCount();
@@ -999,340 +523,166 @@ $("saveSim").onclick=()=>{
 };
 
 $("resetSim").onclick=()=>{
- $("simU").value=12;
- $("simR1").value=100;
- $("simR2").value=200;
- $("simR3").value=300;
-
+ $("simU").value=12;$("simR1").value=100;
+ $("simR2").value=200;$("simR3").value=300;
  mode="series";
-
- document.querySelectorAll("[data-mode]").forEach(b=>{
-  b.classList.toggle("active",b.dataset.mode==="series");
- });
-
+ document.querySelectorAll("[data-mode]").forEach(b=>b.classList.toggle("active",b.dataset.mode==="series"));
  calculateSim();
 };
 
 function ohmCalculate(){
  let values=[
-  $("ohmU").value,
-  $("ohmI").value,
-  $("ohmR").value,
-  $("ohmP").value
+  $("ohmU").value,$("ohmI").value,$("ohmR").value,$("ohmP").value
  ].map(x=>x===""?null:Number(x));
-
  let [U,I,R,P]=values;
-
- let known=values.filter(x=>
-  x!==null&&Number.isFinite(x)&&x>0
- ).length;
-
- if(known<2){
-  alert("Введите минимум два положительных значения.");
-  return;
- }
-
- if(U!==null&&I!==null){
-  R=U/I;
-  P=U*I;
- }else if(U!==null&&R!==null){
-  I=U/R;
-  P=U*I;
- }else if(U!==null&&P!==null){
-  I=P/U;
-  R=U/I;
- }else if(I!==null&&R!==null){
-  U=I*R;
-  P=U*I;
- }else if(I!==null&&P!==null){
-  U=P/I;
-  R=U/I;
- }else if(R!==null&&P!==null){
-  I=Math.sqrt(P/R);
-  U=I*R;
- }else{
-  alert("Эти значения нельзя рассчитать.");
-  return;
- }
-
+ let known=values.filter(x=>x!==null&&Number.isFinite(x)&&x>0).length;
+ if(known<2){alert("Введите минимум два положительных значения.");return;}
+ if(U!==null&&I!==null){R=U/I;P=U*I;}
+ else if(U!==null&&R!==null){I=U/R;P=U*I;}
+ else if(U!==null&&P!==null){I=P/U;R=U/I;}
+ else if(I!==null&&R!==null){U=I*R;P=U*I;}
+ else if(I!==null&&P!==null){U=P/I;R=U/I;}
+ else if(R!==null&&P!==null){I=Math.sqrt(P/R);U=I*R;}
+ else{alert("Эти значения нельзя рассчитать.");return;}
  if([U,I,R,P].some(x=>!Number.isFinite(x)||x<0)){
-  alert("Проверьте введённые значения.");
-  return;
+  alert("Проверьте введённые значения.");return;
  }
-
- $("oU").textContent=fmt(U);
- $("oI").textContent=fmt(I);
- $("oR").textContent=fmt(R);
- $("oP").textContent=fmt(P);
-
+ $("oU").textContent=fmt(U);$("oI").textContent=fmt(I);
+ $("oR").textContent=fmt(R);$("oP").textContent=fmt(P);
  addHistory("Ohm",U,R,I,P);
 }
-
 $("ohmCalc").onclick=ohmCalculate;
-
 $("ohmClear").onclick=()=>{
- ["ohmU","ohmI","ohmR","ohmP"].forEach(id=>{
-  $(id).value="";
- });
-
- ["oU","oI","oR","oP"].forEach(id=>{
-  $(id).textContent="—";
- });
+ ["ohmU","ohmI","ohmR","ohmP"].forEach(id=>$(id).value="");
+ ["oU","oI","oR","oP"].forEach(id=>$(id).textContent="—");
 };
 
 function dividerCalc(){
- let U=num("divU");
- let R1=num("divR1");
- let R2=num("divR2");
-
- if(U<0||R1<=0||R2<=0){
-  alert("Проверьте значения.");
-  return;
- }
-
- let I=U/(R1+R2);
- let U1=I*R1;
- let U2=I*R2;
- let P2=I*I*R2;
-
+ let U=num("divU"),R1=num("divR1"),R2=num("divR2");
+ if(U<0||R1<=0||R2<=0){alert("Проверьте значения.");return;}
+ let I=U/(R1+R2),U1=I*R1,U2=I*R2,P2=I*I*R2;
  $("divOut").textContent=fmt(U2);
  $("divCurrent").textContent=fmt(I);
  $("divDrop1").textContent=fmt(U1);
  $("divPower").textContent=fmt(P2);
-
  addHistory("Divider",U,R1+R2,I,U*I);
 }
-
 $("divCalc").onclick=dividerCalc;
 
 function ledCalc(){
- let U=num("ledU");
- let Vf=num("ledVf");
- let mA=num("ledMa");
- let count=num("ledCount");
-
+ let U=num("ledU"),Vf=num("ledVf"),mA=num("ledMa"),count=num("ledCount");
  if(U<=0||Vf<0||mA<=0||count<1||!Number.isInteger(count)){
-  alert("Проверьте параметры.");
-  return;
+  alert("Проверьте параметры.");return;
  }
-
  let drop=U-Vf*count;
-
- if(drop<=0){
-  alert("Напряжения источника недостаточно для выбранного количества светодиодов.");
-  return;
- }
-
- let I=mA/1000;
- let R=drop/I;
- let P=drop*I;
-
+ if(drop<=0){alert("Напряжения источника недостаточно для выбранного количества светодиодов.");return;}
+ let I=mA/1000,R=drop/I,P=drop*I;
  let standard=[0.125,0.25,0.5,1,2,3,5,10,25,50,100];
  let recommended=standard.find(x=>x>=P*2)||P*2;
-
  $("ledR").textContent=fmt(R);
  $("ledP").textContent=fmt(P);
  $("ledRec").textContent=fmt(recommended);
  $("ledDrop").textContent=fmt(drop);
-
  addHistory("LED",U,R,I,P);
 }
-
 $("ledCalc").onclick=ledCalc;
 
 function acCalc(){
- let U=num("acU");
- let I=num("acI");
- let c=num("acCos");
-
- if(U<0||I<0||c<0||c>1){
-  alert("cos φ должен быть от 0 до 1.");
-  return;
- }
-
- let S=U*I;
- let P=S*c;
- let Q=Math.sqrt(Math.max(0,S*S-P*P));
-
+ let U=num("acU"),I=num("acI"),c=num("acCos");
+ if(U<0||I<0||c<0||c>1){alert("cos φ должен быть от 0 до 1.");return;}
+ let S=U*I,P=S*c,Q=Math.sqrt(Math.max(0,S*S-P*P));
  $("acP").textContent=fmt(P);
  $("acS").textContent=fmt(S);
  $("acQ").textContent=fmt(Q);
  $("acAngle").textContent=fmt(Math.acos(c)*180/Math.PI);
-
  addHistory("AC 1-phase",U,U/I||0,I,P);
 }
-
 $("acCalc").onclick=acCalc;
 
 function cableCalc(){
- let type=num("cableType");
- let rho=num("cableMaterial");
- let L=num("cableL");
- let S=num("cableS");
- let I=num("cableI");
- let U=num("cableU");
- let cos=num("cableCos");
-
+ let type=num("cableType"),rho=num("cableMaterial");
+ let L=num("cableL"),S=num("cableS"),I=num("cableI");
+ let U=num("cableU"),cos=num("cableCos");
  if(L<0||S<=0||I<0||U<=0||cos<0||cos>1){
-  alert("Проверьте введённые параметры.");
-  return;
+  alert("Проверьте введённые параметры.");return;
  }
-
  let drop=type===1
   ? 2*I*rho*L*cos/S
   : Math.sqrt(3)*I*rho*L*cos/S;
-
  let percent=drop/U*100;
  let end=type===1?U-drop:U-drop;
-
- let loss=type===1
-  ? I*I*(2*rho*L/S)
-  : 3*I*I*(rho*L/S);
-
+ let loss=type===1?I*I*(2*rho*L/S):3*I*I*(rho*L/S);
  $("cableDrop").textContent=fmt(drop);
  $("cablePercent").textContent=fmt(percent);
  $("cableEnd").textContent=fmt(end);
  $("cableLoss").textContent=fmt(loss);
-
  addHistory("Cable",U,2*rho*L/S,I,loss);
 }
-
 $("cableCalc").onclick=cableCalc;
 
 function drawGraph(id,points,xLabel,yLabel){
- let c=$(id);
- let ctx=c.getContext("2d");
- let w=c.width;
- let h=c.height;
-
+ let c=$(id),ctx=c.getContext("2d"),w=c.width,h=c.height;
  ctx.clearRect(0,0,w,h);
-
- let l=65,r=25,t=25,b=45;
- let cw=w-l-r;
- let ch=h-t-b;
-
+ let l=65,r=25,t=25,b=45,cw=w-l-r,ch=h-t-b;
  let maxX=Math.max(...points.map(p=>p.x),1);
  let maxY=Math.max(...points.map(p=>p.y),0.00001)*1.12;
-
- ctx.strokeStyle="#363d44";
- ctx.lineWidth=1;
-
+ ctx.strokeStyle="#363d44";ctx.lineWidth=1;
  for(let i=0;i<=5;i++){
   let y=t+ch*i/5;
-  ctx.beginPath();
-  ctx.moveTo(l,y);
-  ctx.lineTo(w-r,y);
-  ctx.stroke();
-
+  ctx.beginPath();ctx.moveTo(l,y);ctx.lineTo(w-r,y);ctx.stroke();
   let x=l+cw*i/5;
-  ctx.beginPath();
-  ctx.moveTo(x,t);
-  ctx.lineTo(x,h-b);
-  ctx.stroke();
+  ctx.beginPath();ctx.moveTo(x,t);ctx.lineTo(x,h-b);ctx.stroke();
  }
-
- ctx.strokeStyle="#83b94e";
- ctx.lineWidth=3;
- ctx.beginPath();
-
+ ctx.strokeStyle="#83b94e";ctx.lineWidth=3;ctx.beginPath();
  points.forEach((p,i)=>{
-  let x=l+p.x/maxX*cw;
-  let y=t+ch-p.y/maxY*ch;
-
-  if(i===0)ctx.moveTo(x,y);
-  else ctx.lineTo(x,y);
+  let x=l+p.x/maxX*cw,y=t+ch-p.y/maxY*ch;
+  if(i===0)ctx.moveTo(x,y);else ctx.lineTo(x,y);
  });
-
  ctx.stroke();
-
- ctx.fillStyle="#9ba5ad";
- ctx.font="13px Arial";
- ctx.textAlign="center";
+ ctx.fillStyle="#9ba5ad";ctx.font="13px Arial";ctx.textAlign="center";
  ctx.fillText(xLabel,w/2,h-10);
-
- ctx.save();
- ctx.translate(17,h/2);
- ctx.rotate(-Math.PI/2);
- ctx.fillText(yLabel,0,0);
- ctx.restore();
+ ctx.save();ctx.translate(17,h/2);ctx.rotate(-Math.PI/2);ctx.fillText(yLabel,0,0);ctx.restore();
 }
 
 function drawAllCharts(){
  if(!$("graphU"))return;
-
- let v=circuitValues();
- let pu=[],pr=[],pp=[];
-
+ let v=circuitValues(),pu=[],pr=[],pp=[];
  for(let i=0;i<=100;i++){
   let U=v.U*2*i/100;
-
   pu.push({x:U,y:U/v.R});
-
   let R=Math.max(1,v.R*2*i/100);
   pr.push({x:R,y:v.U/R});
-
   pp.push({x:U,y:U*U/v.R});
  }
-
  drawGraph("graphU",pu,"Voltage (V)","Current (A)");
  drawGraph("graphR",pr,"Resistance (Ω)","Current (A)");
  drawGraph("graphP",pp,"Voltage (V)","Power (W)");
 }
 
 function renderHistory(){
- $("historyRows").innerHTML=history.length
-  ?history.map(x=>`
-   <tr>
-    <td>${x.date}</td>
-    <td>${x.type}</td>
-    <td>${fmt(x.U)}</td>
-    <td>${fmt(x.R)}</td>
-    <td>${fmt(x.I)}</td>
-    <td>${fmt(x.P)}</td>
-   </tr>
-  `).join("")
-  :`<tr><td colspan="6" class="empty">${
-    lang==="ru"?"История пока пуста":"No saved calculations"
-   }</td></tr>`;
-
+ $("historyRows").innerHTML=history.length?history.map(x=>`
+ <tr><td>${x.date}</td><td>${x.type}</td><td>${fmt(x.U)}</td>
+ <td>${fmt(x.R)}</td><td>${fmt(x.I)}</td><td>${fmt(x.P)}</td></tr>
+ `).join(""):`<tr><td colspan="6" class="empty">${lang==="ru"?"История пока пуста":"No saved calculations"}</td></tr>`;
  updateSavedCount();
 }
 
-function updateSavedCount(){
- $("savedCount").textContent=history.length;
-}
+function updateSavedCount(){$("savedCount").textContent=history.length;}
 
 $("clearHistory").onclick=()=>{
  if(confirm(lang==="ru"?"Удалить всю историю?":"Delete all history?")){
-  history=[];
-  localStorage.removeItem("clHistory");
-  renderHistory();
+  history=[];localStorage.removeItem("clHistory");renderHistory();
  }
 };
 
 $("exportHistory").onclick=()=>{
- if(!history.length){
-  alert("История пуста");
-  return;
- }
-
- let rows=[
-  ["Date","Type","Voltage","Resistance","Current","Power"],
-  ...history.map(x=>[x.date,x.type,x.U,x.R,x.I,x.P])
- ];
-
- let csv="\uFEFF"+rows.map(row=>
-  row.map(x=>'"'+String(x).replaceAll('"','""')+'"').join(";")
- ).join("\n");
-
+ if(!history.length){alert("История пуста");return;}
+ let rows=[["Date","Type","Voltage","Resistance","Current","Power"],
+ ...history.map(x=>[x.date,x.type,x.U,x.R,x.I,x.P])];
+ let csv="\uFEFF"+rows.map(row=>row.map(x=>'"'+String(x).replaceAll('"','""')+'"').join(";")).join("\n");
  let blob=new Blob([csv],{type:"text/csv;charset=utf-8"});
- let url=URL.createObjectURL(blob);
- let a=document.createElement("a");
-
- a.href=url;
- a.download="circuitlab-history.csv";
- a.click();
-
+ let url=URL.createObjectURL(blob),a=document.createElement("a");
+ a.href=url;a.download="circuitlab-history.csv";a.click();
  URL.revokeObjectURL(url);
 };
 
@@ -1344,6 +694,5 @@ acCalc();
 cableCalc();
 renderHistory();
 </script>
-
 </body>
 </html>
